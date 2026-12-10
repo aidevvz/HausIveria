@@ -16,17 +16,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="Images/himmel.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/iveria.css?v=20261210w">
+<link rel="stylesheet" href="assets/iveria.css?v=20261210x">
 <script>document.documentElement.classList.add("tn")</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/theme-neu.css?v=20261210w"><script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500)</script>
+<link rel="stylesheet" href="/assets/theme-neu.css?v=20261210x"><script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://iveria.at/#organization","name":"Iveria Immobilien","legalName":"Iveria Immobilien e.U.","url":"https://iveria.at/","logo":"https://iveria.at/icon-512.png","image":"https://iveria.at/Images/og-image.jpg","email":"office@iveria.at","address":{"@type":"PostalAddress","postalCode":"1120","addressLocality":"Wien","addressCountry":"AT"},"areaServed":[{"@type":"State","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}]}</script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="site-header" id="siteHeader">
   <div class="wrap">
-    <a href="index.html" class="brand" aria-label="Iveria Immobilien, Startseite"><svg class="logo-mark" aria-hidden="true" width="24" height="20" viewBox="0 0 24 20"><path class="lm-a" d="M3.5 20V9.5Q12 -0.5 20.5 9.5V20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="lm-b" d="M12 8V20" stroke="#B08D57" stroke-width="2"/></svg><span class="logo-word">IVERIA</span></a>
+    <a href="index.html" class="brand" aria-label="Iveria Immobilien, Startseite"><svg class="logo-mark" aria-hidden="true" width="24" height="18" viewBox="0 0 24 18"><path class="lm-a" d="M0.5 18V6.07Q12 -5.07 23.5 6.07V18" fill="none" stroke="currentColor" stroke-width="1"/><path class="lm-b" d="M12 3V18" stroke="#B08D57" stroke-width="2"/></svg><span class="logo-word">IVERIA</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menü</button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <a href="kaufen.html" data-page="kaufen">Objekte</a>
@@ -270,7 +270,7 @@
   <div class="wrap">
     <div class="ftop c5">
       <div>
-        <a href="index.html" class="brand" aria-label="Iveria Immobilien, Startseite"><svg class="logo-mark" aria-hidden="true" width="24" height="20" viewBox="0 0 24 20"><path class="lm-a" d="M3.5 20V9.5Q12 -0.5 20.5 9.5V20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="lm-b" d="M12 8V20" stroke="#B08D57" stroke-width="2"/></svg><span class="logo-word">IVERIA</span></a>
+        <a href="index.html" class="brand" aria-label="Iveria Immobilien, Startseite"><svg class="logo-mark" aria-hidden="true" width="24" height="18" viewBox="0 0 24 18"><path class="lm-a" d="M0.5 18V6.07Q12 -5.07 23.5 6.07V18" fill="none" stroke="currentColor" stroke-width="1"/><path class="lm-b" d="M12 3V18" stroke="#B08D57" stroke-width="2"/></svg><span class="logo-word">IVERIA</span></a>
         <p>Persönliche Immobilienvermittlung und Projektvermarktung in Wien und Niederösterreich. Mehr als vier Wände.</p>
       </div>
       <div><h2 class="fh">Leistungen</h2><ul><li><a href="verkaufen.html">Verkaufen &amp; Vermieten</a></li><li><a href="kaufen.html">Objekte ansehen</a></li><li><a href="bautraeger.html">Bauträgervermarktung</a></li><li><a href="bewertung.html">Bewertung anfragen</a></li></ul></div>
@@ -303,6 +303,20 @@
 <script src="assets/vendor/gsap.min.js?v=3.12.5"></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.12.5"></script>
 <script src="assets/vendor/lenis.min.js?v=1.1.13"></script>
-<script src="assets/iveria.js?v=20261210w"></script>
+<script src="assets/iveria.js?v=20261210x"></script>
+<script>(function(){
+function draw(){var d=window.devicePixelRatio||1,P=function(v){return Math.round(v*d)};
+document.querySelectorAll('.brand .logo-mark').forEach(function(g){
+ g.style.left=g.style.top=g.style.width=g.style.height='';g.style.position='relative';
+ var r=g.getBoundingClientRect(),W=P(r.width),H=P(r.height);g.style.width=W/d+'px';g.style.height=H/d+'px';
+ r=g.getBoundingClientRect();g.style.left=(P(r.left)/d-r.left)+'px';g.style.top=(P(r.top)/d-r.top)+'px';
+ var k=H/(18*d),s=Math.max(1,Math.round(1.5*k*d)),b=Math.max(1,Math.round(2.4*k*d));
+ var wc=(H-s/2)*56/44,L=Math.round((W-wc-s)/2),R=L+Math.round(wc+s);if((L+R-b)%2)R+=1;
+ var xl=L+s/2,xr=R-s/2,ys=s/2+(H-s/2)*14/44,yc=s-ys,bl=(L+R-b)/2,yi=Math.round(s+2.4*k*d);
+ g.setAttribute('viewBox','0 0 '+W+' '+H);
+ var a=g.querySelector('.lm-a'),c=g.querySelector('.lm-b');
+ a.setAttribute('d','M'+xl+' '+H+'V'+ys.toFixed(3)+'Q'+((xl+xr)/2)+' '+yc.toFixed(3)+' '+xr+' '+ys.toFixed(3)+'V'+H);a.style.strokeWidth=s;
+ c.setAttribute('d','M'+(bl+b/2)+' '+yi+'V'+H);c.style.strokeWidth=b;});}
+draw();if(document.fonts)document.fonts.ready.then(draw);addEventListener('resize',draw);addEventListener('load',draw);})();</script>
 </body>
 </html>

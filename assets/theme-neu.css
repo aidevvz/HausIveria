@@ -95,8 +95,6 @@ html.tn .hn-sub,html.tn .hn-form input{color:#141414}
 html.tn .hn-form button{background:#141414}
 
 /* Kopfzeile */
-html.tn .site-header .brand svg path,html.tn .site-footer .brand svg path{stroke-width:7}
-html.tn .site-header .brand svg line,html.tn .site-footer .brand svg line{stroke-width:8}
 html.tn .brand-name{font-size:1.3rem;font-weight:700;letter-spacing:-.03em}
 html.tn .brand-name small{color:var(--ink-mute);font-weight:500}
 html.tn .site-footer .brand-name small{color:rgba(255,255,255,.55)}
@@ -210,12 +208,8 @@ html.tn #ablauf .steps .sn{position:relative}
 html.tn #ablauf .steps .sn::after{position:absolute;inset:0;display:grid;place-items:center}
 html.tn .faq{padding-top:clamp(4.5rem,8vw,7rem)}
 html.tn #ablauf .steps .sn{top:auto;left:auto}
-html.tn .brand .logo-mark .lm-a{stroke-width:1.3px}
-html.tn .brand .logo-mark .lm-b{stroke-width:1.7px}
-/* Logo: Zeichen steht auf der Grundlinie der Schrift, Linien auf dem Pixelraster */
-html.tn .brand{align-items:baseline;gap:.55rem}
-html.tn .brand .logo-mark{width:24px;height:20px;margin:0;align-self:baseline;overflow:visible}
-html.tn .brand .logo-mark .lm-a{stroke-width:1.2px}
-html.tn .brand .logo-mark .lm-b{stroke-width:2px}
+/* Logo: Zeichen steht wie in Logo B auf der Grundlinie, ca. 1,3 x Versalhöhe; Feinausrichtung aufs Pixelraster per JS */
+html.tn .brand{align-items:baseline;gap:.6rem}
+html.tn .brand .logo-mark{width:24px;height:18px;margin:0;align-self:baseline;overflow:visible;flex:none}
 html.tn .brand .logo-word{margin-top:0;line-height:1}
-html.tn .site-footer .brand .logo-mark{width:29px;height:24px}
+html.tn .site-footer .brand .logo-mark{width:28px;height:21px}

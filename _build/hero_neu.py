@@ -72,10 +72,27 @@ HERO_NEU_JS = '''<script>
 '''
 
 # Kopf/Fuß: Zeichen als SVG, Schriftzug als echter Text (wird vom Browser scharf gerendert, auch auf Bildschirmen mit niedriger Auflösung)
-LOGO_NEU = ('<svg class="logo-mark" aria-hidden="true" width="24" height="20" viewBox="0 0 24 20">'
-            '<path class="lm-a" d="M3.5 20V9.5Q12 -0.5 20.5 9.5V20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>'
-            '<path class="lm-b" d="M12 8V20" stroke="#B08D57" stroke-width="2"/></svg>'
+LOGO_NEU = ('<svg class="logo-mark" aria-hidden="true" width="24" height="18" viewBox="0 0 24 18">'
+            '<path class="lm-a" d="M0.5 18V6.07Q12 -5.07 23.5 6.07V18" fill="none" stroke="currentColor" stroke-width="1"/>'
+            '<path class="lm-b" d="M12 3V18" stroke="#B08D57" stroke-width="2"/></svg>'
             '<span class="logo-word">IVERIA</span>')
+
+# Zeichnet das Zeichen für die tatsächliche Pixeldichte des Bildschirms neu: Position, Strichstärken und alle
+# waagrechten/senkrechten Kanten liegen exakt auf Gerätepixeln, damit der Bogen bei 100/125/150 % und Retina scharf ist.
+LOGO_JS = r"""<script>(function(){
+function draw(){var d=window.devicePixelRatio||1,P=function(v){return Math.round(v*d)};
+document.querySelectorAll('.brand .logo-mark').forEach(function(g){
+ g.style.left=g.style.top=g.style.width=g.style.height='';g.style.position='relative';
+ var r=g.getBoundingClientRect(),W=P(r.width),H=P(r.height);g.style.width=W/d+'px';g.style.height=H/d+'px';
+ r=g.getBoundingClientRect();g.style.left=(P(r.left)/d-r.left)+'px';g.style.top=(P(r.top)/d-r.top)+'px';
+ var k=H/(18*d),s=Math.max(1,Math.round(1.5*k*d)),b=Math.max(1,Math.round(2.4*k*d));
+ var wc=(H-s/2)*56/44,L=Math.round((W-wc-s)/2),R=L+Math.round(wc+s);if((L+R-b)%2)R+=1;
+ var xl=L+s/2,xr=R-s/2,ys=s/2+(H-s/2)*14/44,yc=s-ys,bl=(L+R-b)/2,yi=Math.round(s+2.4*k*d);
+ g.setAttribute('viewBox','0 0 '+W+' '+H);
+ var a=g.querySelector('.lm-a'),c=g.querySelector('.lm-b');
+ a.setAttribute('d','M'+xl+' '+H+'V'+ys.toFixed(3)+'Q'+((xl+xr)/2)+' '+yc.toFixed(3)+' '+xr+' '+ys.toFixed(3)+'V'+H);a.style.strokeWidth=s;
+ c.setAttribute('d','M'+(bl+b/2)+' '+yi+'V'+H);c.style.strokeWidth=b;});}
+draw();if(document.fonts)document.fonts.ready.then(draw);addEventListener('resize',draw);addEventListener('load',draw);})();</script>"""
 
 def build_hero_neu():
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'
@@ -87,6 +104,7 @@ def build_hero_neu():
     f = os.path.join(OUT, 'vorschau-start.html'); h = open(f, encoding='utf-8').read()
     h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
     h = h.replace('Wo aus vier Wänden Zuhause wird.', 'Mehr als vier Wände.')
+    h = h.replace('</body>', LOGO_JS + '\n</body>', 1)
     open(f, 'w', encoding='utf-8').write(h)
 
 # Neue Texte für die Vorschau (Ton: modern, direkt, Sie-Form). Nur hier, die echte Startseite bleibt unverändert.
