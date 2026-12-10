@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261210f"
+V = "20261210g"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -386,19 +386,12 @@ index_main = f'''<section class="hero" id="hero" aria-label="Wo aus vier Wänden
       <h2 class="h-l">Klassische Maklerei mit <em>persönlicher</em> Note.</h2>
       <p class="lead">Über zehn Jahre Erfahrung im österreichischen Immobilienmarkt. Die Sorgfalt eines Familienunternehmens. Und das Verständnis, dass jede Immobilie eine Geschichte ist.</p>
     </div>
-    <div class="house" id="house" aria-hidden="true">
-      <svg viewBox="20 34 60 48">
-        <line class="w" x1="22" y1="80" x2="22" y2="50"/>
-        <line class="w" x1="22" y1="80" x2="78" y2="80"/>
-        <line class="w" x1="78" y1="80" x2="78" y2="50"/>
-        <path class="arch" d="M 22 50 Q 50 22 78 50"/>
-        <line class="iline" x1="50" y1="38" x2="50" y2="78"/>
-      </svg>
-      <div class="lbl l1"><span>Erste Wand</span><b>Persönlich</b></div>
-      <div class="lbl l2"><span>Zweite Wand</span><b>Sorgfalt</b></div>
-      <div class="lbl l3"><span>Dritte Wand</span><b>Transparenz</b></div>
-      <div class="lbl l4"><span>Das Dach</span><b>11 Jahre Erfahrung</b></div>
-    </div>
+    <ul class="pillars" id="pillars" aria-label="Unsere Werte">
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 22 80 L 22 50"/></svg><span class="eyebrow">Erste Wand</span><b>Persönlich</b><p>Ein fester Ansprechpartner, vom ersten Gespräch bis zur Übergabe.</p></li>
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 22 80 L 78 80"/></svg><span class="eyebrow">Zweite Wand</span><b>Sorgfalt</b><p>Jedes Detail geprüft, bevor eine Immobilie öffentlich wird.</p></li>
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 78 80 L 78 50"/></svg><span class="eyebrow">Dritte Wand</span><b>Transparenz</b><p>Ehrliche Einschätzungen und klare Kosten, von Anfang an.</p></li>
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 22 50 Q 50 22 78 50"/></svg><span class="eyebrow">Das Dach</span><b>11 Jahre Erfahrung</b><p>Marktkenntnis aus über einem Jahrzehnt in Wien und Niederösterreich.</p></li>
+    </ul>
   </div>
 </section>
 

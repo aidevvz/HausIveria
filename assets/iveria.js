@@ -347,24 +347,14 @@
     if(mobile) ht.to('.h-l2', {opacity:0, duration:.3}, .55);
   }
 
-  /* Vier Wände zeichnen das Logo */
-  var house = $('#house');
-  if(house){
-    var ws = $$('.house .w'), ar = $('.house .arch'), ln = $('.house .iline');
-    ws.concat([ar, ln]).forEach(function(el){ var L = el.getTotalLength(); gsap.set(el, {strokeDasharray:L, strokeDashoffset:L}); });
-    gsap.set('.house .lbl', {opacity:0});
-    // Am Handy und Tablet: kein Festhalten, die Zeichnung entsteht beim normalen Scrollen
-    var wt = tablet
-      ? gsap.timeline({scrollTrigger:{trigger:'#house', start:'top 85%', end:'bottom 45%', scrub:1}})
-      : gsap.timeline({scrollTrigger:{trigger:'#walls', start:'center center', end:'+=160%', pin:true, scrub:1}});
-    if(!tablet) wt.from('#walls .grid > div:first-child > *', {opacity:0, y:30, stagger:.1, duration:.5});
-    else gsap.from('#walls .grid > div:first-child > *', {opacity:0, y:30, stagger:.1, duration:1, ease:'expo.out', scrollTrigger:{trigger:'#walls', start:'top 80%'}});
-    wt.to(ws[0], {strokeDashoffset:0, duration:.6}).to('.house .l1', {opacity:1, duration:.3}, '<.2')
-      .to(ws[1], {strokeDashoffset:0, duration:.6}).to('.house .l2', {opacity:1, duration:.3}, '<.2')
-      .to(ws[2], {strokeDashoffset:0, duration:.6}).to('.house .l3', {opacity:1, duration:.3}, '<.2')
-      .to(ar, {strokeDashoffset:0, duration:.8}).to('.house .l4', {opacity:1, duration:.3}, '<.3')
-      .to(ln, {strokeDashoffset:0, duration:.5})
-      .to('.house .w, .house .arch', {strokeWidth:1.1, duration:.4}, '<');
+  /* Vier Wände: Kacheln erscheinen einmal, die jeweilige Wand zeichnet sich (ohne Festhalten) */
+  var pil = $('#pillars');
+  if(pil){
+    $$('.pillar .hi', pil).forEach(function(el){ var L = el.getTotalLength(); gsap.set(el, {strokeDasharray:L, strokeDashoffset:L}); });
+    gsap.from('#walls .grid > div:first-child > *', {opacity:0, y:30, stagger:.1, duration:1, ease:'expo.out', scrollTrigger:{trigger:'#walls', start:'top 80%'}});
+    var pt = gsap.timeline({scrollTrigger:{trigger:pil, start:'top 80%'}});
+    pt.from($$('.pillar', pil), {opacity:0, y:32, stagger:.12, duration:.8, ease:'expo.out'})
+      .to($$('.pillar .hi', pil), {strokeDashoffset:0, stagger:.12, duration:.9, ease:'power2.inOut'}, .25);
   }
 
   /* ================= Unterseiten-Hero ================= */

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="Images/hero-start.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/iveria.css?v=20261210f">
+<link rel="stylesheet" href="assets/iveria.css?v=20261210g">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://iveria.at/#organization","name":"Iveria Immobilien","legalName":"Iveria Immobilien e.U.","url":"https://iveria.at/","logo":"https://iveria.at/icon-512.png","image":"https://iveria.at/Images/og-image.jpg","email":"office@iveria.at","address":{"@type":"PostalAddress","postalCode":"1120","addressLocality":"Wien","addressCountry":"AT"},"areaServed":[{"@type":"State","name":"Wien"},{"@type":"State","name":"Niederösterreich"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://iveria.at/#website","url":"https://iveria.at/","name":"Iveria Immobilien","inLanguage":"de-AT","publisher":{"@id":"https://iveria.at/#organization"}}</script>
@@ -85,19 +85,12 @@
       <h2 class="h-l">Klassische Maklerei mit <em>persönlicher</em> Note.</h2>
       <p class="lead">Über zehn Jahre Erfahrung im österreichischen Immobilienmarkt. Die Sorgfalt eines Familienunternehmens. Und das Verständnis, dass jede Immobilie eine Geschichte ist.</p>
     </div>
-    <div class="house" id="house" aria-hidden="true">
-      <svg viewBox="20 34 60 48">
-        <line class="w" x1="22" y1="80" x2="22" y2="50"/>
-        <line class="w" x1="22" y1="80" x2="78" y2="80"/>
-        <line class="w" x1="78" y1="80" x2="78" y2="50"/>
-        <path class="arch" d="M 22 50 Q 50 22 78 50"/>
-        <line class="iline" x1="50" y1="38" x2="50" y2="78"/>
-      </svg>
-      <div class="lbl l1"><span>Erste Wand</span><b>Persönlich</b></div>
-      <div class="lbl l2"><span>Zweite Wand</span><b>Sorgfalt</b></div>
-      <div class="lbl l3"><span>Dritte Wand</span><b>Transparenz</b></div>
-      <div class="lbl l4"><span>Das Dach</span><b>11 Jahre Erfahrung</b></div>
-    </div>
+    <ul class="pillars" id="pillars" aria-label="Unsere Werte">
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 22 80 L 22 50"/></svg><span class="eyebrow">Erste Wand</span><b>Persönlich</b><p>Ein fester Ansprechpartner, vom ersten Gespräch bis zur Übergabe.</p></li>
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 22 80 L 78 80"/></svg><span class="eyebrow">Zweite Wand</span><b>Sorgfalt</b><p>Jedes Detail geprüft, bevor eine Immobilie öffentlich wird.</p></li>
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 78 80 L 78 50"/></svg><span class="eyebrow">Dritte Wand</span><b>Transparenz</b><p>Ehrliche Einschätzungen und klare Kosten, von Anfang an.</p></li>
+      <li class="pillar"><svg viewBox="16 26 68 60" aria-hidden="true"><path class="base" d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80 Z"/><line class="mid" x1="50" y1="38" x2="50" y2="78"/><path class="hi" d="M 22 50 Q 50 22 78 50"/></svg><span class="eyebrow">Das Dach</span><b>11 Jahre Erfahrung</b><p>Marktkenntnis aus über einem Jahrzehnt in Wien und Niederösterreich.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -286,6 +279,6 @@
 <script src="assets/vendor/gsap.min.js?v=3.12.5"></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.12.5"></script>
 <script src="assets/vendor/lenis.min.js?v=1.1.13"></script>
-<script src="assets/iveria.js?v=20261210f"></script>
+<script src="assets/iveria.js?v=20261210g"></script>
 </body>
 </html>
