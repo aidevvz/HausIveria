@@ -212,3 +212,10 @@ html.tn .faq{padding-top:clamp(4.5rem,8vw,7rem)}
 html.tn #ablauf .steps .sn{top:auto;left:auto}
 html.tn .brand .logo-mark .lm-a{stroke-width:1.3px}
 html.tn .brand .logo-mark .lm-b{stroke-width:1.7px}
+/* Logo: Zeichen steht auf der Grundlinie der Schrift, Linien auf dem Pixelraster */
+html.tn .brand{align-items:baseline;gap:.55rem}
+html.tn .brand .logo-mark{width:24px;height:20px;margin:0;align-self:baseline;overflow:visible}
+html.tn .brand .logo-mark .lm-a{stroke-width:1.2px}
+html.tn .brand .logo-mark .lm-b{stroke-width:2px}
+html.tn .brand .logo-word{margin-top:0;line-height:1}
+html.tn .site-footer .brand .logo-mark{width:29px;height:24px}
