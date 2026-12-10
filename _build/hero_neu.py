@@ -71,7 +71,10 @@ HERO_NEU_JS = '''<script>
 </script>
 '''
 
-LOGO_NEU = open(os.path.join(SRC, 'Images/logo/neu/iveria-logo-dunkel.svg'), encoding='utf-8').read().replace('#141414', 'currentColor').replace('<svg ', '<svg class="logo-neu" ')
+# Kopf/Fuß: Zeichen als SVG, Schriftzug als echter Text (wird vom Browser scharf gerendert, auch auf Bildschirmen mit niedriger Auflösung)
+LOGO_NEU = (open(os.path.join(SRC, 'Images/logo/neu/iveria-zeichen-dunkel.svg'), encoding='utf-8').read()
+            .replace('#141414', 'currentColor').replace('<svg ', '<svg class="logo-mark" aria-hidden="true" ').replace(' role="img" aria-label="Iveria"', '')
+            + '<span class="logo-word">IVERIA</span>')
 
 def build_hero_neu():
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'

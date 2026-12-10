@@ -190,3 +190,9 @@ html.tn .hn-name-sub{font-weight:500;text-transform:uppercase;letter-spacing:.32
 /* Wortmarke unten wie das neue Logo */
 html.tn .wordmark{font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;letter-spacing:.14em;padding-left:.14em}
 html.tn .wordmark span:not(:first-child){text-transform:none}
+/* Logo in Kopf- und Fußzeile: Zeichen + echter Text */
+html.tn .brand{gap:.6rem;align-items:center}
+html.tn .brand .logo-mark{width:auto;height:24px;margin:0;flex:none}
+html.tn .brand .logo-word{font:600 19px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.14em;margin-top:2px}
+html.tn .site-footer .brand .logo-mark{height:28px}
+html.tn .site-footer .brand .logo-word{font-size:22px;color:#fff}
