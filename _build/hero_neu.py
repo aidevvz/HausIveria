@@ -5,8 +5,8 @@ HERO_NEU = '''<section class="hn" id="hn" aria-labelledby="hn-h">
   <div class="hn-stage">
     <picture class="hn-sky"><source media="(max-width:700px)" srcset="Images/himmel-m.webp"><img src="Images/himmel.webp" alt="" fetchpriority="high"></picture>
     <div class="hn-copy" id="hnCopy">
-      <h1 id="hn-h" class="hn-h">Wo aus vier Wänden Zuhause&nbsp;wird.</h1>
-      <p class="hn-sub" id="hnSub">Neubau, Bewertung und Projektmarketing. Ein Ansprechpartner für Wien und Niederösterreich.</p>
+      <h1 id="hn-h" class="hn-h">Mehr als vier&nbsp;Wände.</h1>
+      <p class="hn-sub" id="hnSub">Immobilienmakler für Wien und Niederösterreich. Verkaufen, kaufen, Projekte vermarkten, mit einem festen Ansprechpartner.</p>
       <form class="hn-form" id="hnForm" action="bewertung-anfragen.html" method="get" novalidate>
         <label class="sr" for="hn-ort">Bezirk oder Ort Ihrer Immobilie</label>
         <input id="hn-ort" type="text" autocomplete="off" placeholder="Bezirk oder Ort, z. B. Wien 12" list="hn-orte">
@@ -76,10 +76,48 @@ LOGO_NEU = open(os.path.join(SRC, 'Images/logo/neu/iveria-logo-dunkel.svg'), enc
 def build_hero_neu():
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'
     rest = index_main[index_main.index('</section>') + len('</section>'):]   # alles nach dem alten Hero
-    main = HERO_NEU.replace('</form>', orte + '</form>') + rest + HERO_NEU_JS
+    main = HERO_NEU.replace('</form>', orte + '</form>') + copy_neu(rest) + HERO_NEU_JS
     page("vorschau-start.html", "index", "Vorschau Startseite · Iveria Immobilien", "Vorschau des neuen Startbereichs.", main,
          preload="Images/himmel.webp", noindex=True,
          extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
     f = os.path.join(OUT, 'vorschau-start.html'); h = open(f, encoding='utf-8').read()
     h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
     open(f, 'w', encoding='utf-8').write(h)
+
+# Neue Texte für die Vorschau (Ton: modern, direkt, Sie-Form). Nur hier, die echte Startseite bleibt unverändert.
+COPY_NEU = [
+  ('<h2 class="h-l">Klassische Maklerei mit <em>persönlicher</em> Note.</h2>', '<h2 class="h-l">Ein Makler, der mehr macht als Inserate.</h2>'),
+  ('<p class="lead">Über zehn Jahre Erfahrung im österreichischen Immobilienmarkt. Die Sorgfalt eines Familienunternehmens. Und das Verständnis, dass jede Immobilie eine Geschichte ist.</p>',
+   '<p class="lead">Wir verbinden ehrliche Maklerarbeit mit modernem Marketing: gute Bilder, klare Texte, Videos und digitale Werkzeuge. Damit Ihre Immobilie gesehen wird, und zwar von den richtigen Leuten.</p>'),
+  ('Worauf Sie sich verlassen können:', 'Darauf können Sie sich verlassen:'),
+  ('Jedes Detail wird geprüft, bevor eine Immobilie öffentlich wird.', 'Jedes Foto, jeder Text, jedes Exposé wird geprüft, bevor es online geht.'),
+  ('Ehrliche Einschätzungen und klare Kosten, von Anfang an.', 'Sie wissen jederzeit, was passiert, was es kostet und wer sich gemeldet hat.'),
+  ('Elf Jahre am Markt in Wien und Niederösterreich. Das Dach über allem.', 'Wir kennen den Markt in Wien und Niederösterreich und sagen Ihnen ehrlich, was geht.'),
+  ('<p class="eyebrow">Aktuelle Objekte</p><h2 class="h-xl" data-split>Eine Auswahl unserer <em>Vermittlungen</em>.</h2>', '<p class="eyebrow">Objekte</p><h2 class="h-xl" data-split>Ausgewählte Objekte.</h2>'),
+  ('<h2 class="h-xl" data-split>Drei Wege, <em>ein</em> Ansprechpartner.</h2></div><p>Ob Sie verkaufen, ein Projekt vermarkten oder ein Zuhause suchen: Sie haben einen festen Ansprechpartner. Keine Hotline, kein Fallmanager.</p>',
+   '<h2 class="h-xl" data-split>Drei Wege, ein Ansprechpartner.</h2></div><p>Ob Sie verkaufen, kaufen oder ein Projekt vermarkten: Sie sprechen immer mit derselben Person. Keine Hotline, kein Ticketsystem.</p>'),
+  ('<h3>Verkaufen &amp; <em>Vermieten</em></h3><p>Vom Erstgespräch über Bewertung und Vermarktung bis zur Schlüsselübergabe. Volle Vermarktung ohne Aufpreis. Persönlich, sorgfältig und auf Erfolgsbasis.</p>\n          <ul><li>Marktwerteinschätzung</li><li>Exposé, Fotos und Vermarktung</li><li>Besichtigungen und Verhandlung</li></ul>',
+   '<h3>Verkaufen &amp; Vermieten</h3><p>Wir bewerten realistisch, fotografieren professionell, schreiben das Exposé und verhandeln für Sie. Bis zur Schlüsselübergabe, und Sie zahlen nur bei Erfolg.</p>\n          <ul><li>Realistische Bewertung</li><li>Fotos, Video und Exposé</li><li>Besichtigungen und Verhandlung</li></ul>'),
+  ('<h3>Projekte vermarkten, die <em>ankommen</em>.</h3><p>Von der Konzeptphase bis zur letzten Schlüsselübergabe. Wir vermarkten komplette Wohnprojekte mit der Sorgfalt, mit der sie geplant wurden.</p>\n          <ul><li>Begleitung ab der Konzeptphase</li><li>Vermarktung kompletter Wohnprojekte</li><li>Individuelle Konditionen</li></ul>',
+   '<h3>Projekte, über die man spricht.</h3><p>Vom Rohbau zum Zuhause: Projektwebsite, Visualisierungen, Social Media und Vertrieb aus einer Hand. Wir begleiten Sie ab der Planung bis zur letzten Einheit.</p>\n          <ul><li>Projektwebsite und Wohnungsfinder</li><li>Bilder, Videos und Social Media</li><li>Vertrieb bis zur Übergabe</li></ul>'),
+  ('<h3>Suchen &amp; <em>Kaufen</em></h3><p>Aktuelle Objekte in Wien und Niederösterreich. Kuratiert vermittelt. Auf Wunsch auch ein persönlicher Suchauftrag, bevor Objekte öffentlich werden.</p>\n          <ul><li>Kuratierte Objekte</li><li>Persönlicher Suchauftrag</li><li>Zugang vor der Veröffentlichung</li></ul>',
+   '<h3>Suchen &amp; Kaufen</h3><p>Sagen Sie uns, was Sie suchen. Wir melden uns, sobald etwas passt, oft bevor es auf den Portalen steht.</p>\n          <ul><li>Persönlicher Suchauftrag</li><li>Ausgewählte Objekte</li><li>Früher Zugang zu neuen Angeboten</li></ul>'),
+  ('<p class="eyebrow">Unser Prinzip</p>\n    <p class="tagline">Ein Ansprechpartner. Vom ersten Gespräch bis zur Schlüsselübergabe.</p>',
+   '<p class="eyebrow">Unser Versprechen</p>\n    <p class="tagline">Eine Person, eine Nummer. Vom ersten Gespräch bis zur Schlüsselübergabe.</p>'),
+  ('<h2 class="h-xl" data-split>So einfach geht es <em>los</em>.</h2></div><p>Drei Schritte, ein fester Ansprechpartner. Sie wissen jederzeit, wo Ihre Immobilie steht.</p>',
+   '<h2 class="h-xl" data-split>So einfach geht es los.</h2></div><p>Drei Schritte. Sie wissen jederzeit, wo Ihre Immobilie steht.</p>'),
+  ('Kostenfrei und unverbindlich. Sie erzählen, was Sie vorhaben, wir hören zu.', 'Kostenlos und unverbindlich. Sie erzählen, was Sie vorhaben. Wir hören zu.'),
+  ('Ein realistischer Marktwert und eine klare Strategie, bevor irgendetwas veröffentlicht wird.', 'Ein ehrlicher Marktwert und ein klarer Plan, bevor irgendetwas online geht.'),
+  ('Vermarktung, Besichtigungen und Verhandlung. Bis zum Notartermin und zur Schlüsselübergabe.', 'Fotos, Inserate, Besichtigungen, Verhandlung. Bis zum Notartermin und zur Schlüsselübergabe.'),
+  ('<h2 class="h-l" data-split>Was Sie wissen <em>sollten</em>.</h2>', '<h2 class="h-l" data-split>Gute Fragen.</h2>'),
+  ('Wir nehmen weniger Mandate an, dafür betreuen wir jedes persönlich. Sie haben einen festen Ansprechpartner. Keine Hotline, kein Fallmanager. Bei jedem Termin sind wir selbst vor Ort.',
+   'Wir nehmen bewusst weniger Aufträge an und betreuen jeden selbst. Bei jedem Termin sind wir persönlich vor Ort, und Sie haben eine Nummer, unter der wirklich jemand abhebt.'),
+  ('<h2 data-split>Bereit, ein Zuhause zu finden. Oder <em>loszulassen</em>.</h2>\n      <p class="lead">Schreiben Sie uns kurz, was Sie planen. Wir melden uns innerhalb von 24 Stunden.</p>',
+   '<h2 data-split>Erzählen Sie uns, was Sie vorhaben.</h2>\n      <p class="lead">Verkaufen, kaufen oder ein Projekt planen: Schreiben Sie uns kurz, wir melden uns innerhalb von 24 Stunden.</p>'),
+]
+
+def copy_neu(html_):
+    for a, b in COPY_NEU:
+        assert html_.count(a) == 1, 'Text nicht gefunden: ' + a[:60]
+        html_ = html_.replace(a, b)
+    return re.sub(r'<section class="stats dark pad">.*?</section>\n', '', html_, count=1, flags=re.S)   # Zahlenblock raus, bis echte Zahlen da sind
