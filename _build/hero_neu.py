@@ -52,9 +52,8 @@ HERO_NEU_JS = '''<script>
 
 def build_hero_neu():
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'
-    main = HERO_NEU.replace('</form>', orte + '</form>') + '''
-<section class="pad" style="min-height:60vh"><div class="wrap"><p class="eyebrow">Vorschau</p><h2 class="h-l">Hier geht die Seite weiter.</h2><p class="lead">Dieser Bereich zeigt nur, wie der neue Startbereich in die Seite übergeht. Die restlichen Abschnitte ziehen wir im gleichen Stil nach.</p></div></section>
-''' + HERO_NEU_JS
+    rest = index_main[index_main.index('</section>') + len('</section>'):]   # alles nach dem alten Hero
+    main = HERO_NEU.replace('</form>', orte + '</form>') + rest + HERO_NEU_JS
     page("vorschau-start.html", "index", "Vorschau Startseite · Iveria Immobilien", "Vorschau des neuen Startbereichs.", main,
          preload="Images/himmel.webp", noindex=True,
-         extra_head='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap">\n<link rel="stylesheet" href="/assets/hero-neu.css?v=' + V + '">')
+         extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
