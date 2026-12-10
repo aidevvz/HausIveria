@@ -741,3 +741,16 @@ a.prop,.prop[data-cursor]{cursor:pointer}
 html.launch-lock,html.launch-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.launch-bg,.launch-card{transition:none}}
 .launch-card:focus{outline:none}
+
+/* ---------- Startseite: Conversion-Feinschliff ---------- */
+.skip{position:fixed;left:1rem;top:1rem;z-index:200;background:var(--ink);color:var(--paper);padding:.8rem 1.2rem;font:400 .8rem/1 var(--body);letter-spacing:.08em;transform:translateY(-200%);transition:transform 300ms var(--ease-out)}
+.skip:focus{transform:none;outline:2px solid var(--bronze);outline-offset:3px}
+main:focus{outline:none}
+h1,h2,h3,.tagline,.launch-h{text-wrap:balance}
+p,li,blockquote{text-wrap:pretty}
+.h-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2rem}
+.h-copy p.h-trust{max-width:none;margin:1.2rem 0 0;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,250,247,.7)}
+.quote .tagline{margin:2.4rem auto 0;max-width:24ch;font:italic 300 clamp(2rem,4.2vw,3.8rem)/1.2 var(--display);letter-spacing:-.01em}
+.quote .tagline .w{display:inline-block}
+.ablauf-cta{margin-top:3.6rem}
+@media (max-width:600px){.h-cta .btn{width:100%;letter-spacing:.14em;padding-inline:1rem}.h-cta{gap:1rem}}

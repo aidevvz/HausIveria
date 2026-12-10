@@ -436,7 +436,7 @@
   $$('.feats, .vals, .blist').forEach(function(l){ gsap.from(l.children, {opacity:0, y:26, stagger:.08, duration:1, ease:'expo.out', scrollTrigger:{trigger:l, start:'top 82%'}}); });
 
   // Zitat Wort für Wort
-  $$('.quote blockquote').forEach(function(q){
+  $$('.quote blockquote, .quote .tagline').forEach(function(q){
     q.innerHTML = q.textContent.trim().split(/\s+/).map(function(w){ return '<span class="w">'+w+'</span>'; }).join(' ');
     gsap.fromTo($$('.w', q), {opacity:.15}, {opacity:1, stagger:.1, ease:'none', scrollTrigger:{trigger:q, start:'top 78%', end:'bottom 45%', scrub:true}});
   });

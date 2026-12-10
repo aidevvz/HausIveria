@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261118a"
+V = "20261210a"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -244,7 +244,7 @@ def page(fname, pid, title, desc, main, preload=None, extra_before_header="", wa
     S = STR[lang]
     chrome = (header(key), FOOTER, tail(wa_wait)) if lang == 'de' else (header_i18n(lang, key, url), footer_i18n(lang), tail_i18n(lang, wa_wait))
     html = head(title, desc, preload, None if noindex else url, sc, noindex, og_type, og_image, og_image_alt, article_times, extra_head,
-                S['html_lang'], S['og_locale'], alternates) + f'<body data-page="{pid}">\n' + extra_before_header + chrome[0] + '\n<main>\n' + main + '\n</main>\n\n' + chrome[1] + '\n' + chrome[2]
+                S['html_lang'], S['og_locale'], alternates) + f'<body data-page="{pid}">\n<a class="skip" href="#main">' + {'de':'Zum Inhalt springen','en':'Skip to content','ru':'Перейти к содержанию'}.get(lang,'Zum Inhalt springen') + '</a>\n' + extra_before_header + chrome[0] + '\n<main id="main" tabindex="-1">\n' + main + '\n</main>\n\n' + chrome[1] + '\n' + chrome[2]
     if alternates: URL_ALT[url] = alternates
     FAQ_CURRENT = []
     if not cfg('formulare_aktiv'):
@@ -373,7 +373,8 @@ index_main = f'''<section class="hero" id="hero" aria-label="Wo aus vier Wänden
   <div class="h-copy wrap" id="hCopy">
     <div class="eyebrow">Immobilien · Projektvermarktung · Bewertung</div>
     <p>Persönliche Immobilienvermittlung in Wien und Niederösterreich. Mit Sorgfalt, Erfahrung und einem Auge für Details.</p>
-    <a href="kaufen.html" class="link">Objekte entdecken {ARR}</a>
+    <div class="h-cta">{BTN("bewertung.html","Kostenlose Bewertung anfragen →","solid")}<a href="kaufen.html" class="link">Objekte entdecken {ARR}</a></div>
+    <p class="h-trust">Unverbindlich · Kostenlos · Persönlich</p>
   </div>
   <div class="h-meta wrap" aria-hidden="true"><span class="sc">Scroll<i></i><svg class="finger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(180 12 12)"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g></svg></span><span>Wien &amp; Niederösterreich<br>Seit über 10 Jahren</span></div>
 </section>
@@ -453,6 +454,22 @@ index_main = f'''<section class="hero" id="hero" aria-label="Wo aus vier Wänden
           <a href="kaufen.html" class="link">Objekte ansehen {ARR}</a></div><div class="num">III</div></div>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="dark pad quote">
+  <div class="wrap-narrow">
+    {ARCHLINE}
+    <p class="eyebrow">Unser Prinzip</p>
+    <p class="tagline">Ein Ansprechpartner. Vom ersten Gespräch bis zur Schlüsselübergabe.</p>
+  </div>
+</section>
+
+<section class="pad" id="ablauf">
+  <div class="wrap">
+    <div class="head-split"><div><p class="eyebrow">Ablauf</p><h2 class="h-xl" data-split>So einfach geht es <em>los</em>.</h2></div><p>Drei Schritte, ein fester Ansprechpartner. Sie wissen jederzeit, wo Ihre Immobilie steht.</p></div>
+    {steps([("Erstgespräch","Kostenfrei und unverbindlich. Sie erzählen, was Sie vorhaben, wir hören zu."),("Einschätzung und Plan","Ein realistischer Marktwert und eine klare Strategie, bevor irgendetwas veröffentlicht wird."),("Umsetzung bis zur Übergabe","Vermarktung, Besichtigungen und Verhandlung. Bis zum Notartermin und zur Schlüsselübergabe.")])}
+    <div class="btns ablauf-cta">{BTN("bewertung.html","Kostenlose Bewertung anfragen →","solid")}</div>
   </div>
 </section>
 
