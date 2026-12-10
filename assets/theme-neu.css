@@ -192,9 +192,9 @@ html.tn .wordmark{font-family:'Inter Tight',system-ui,sans-serif;font-weight:600
 html.tn .wordmark span:not(:first-child){text-transform:none}
 /* Logo in Kopf- und Fußzeile: Zeichen + echter Text */
 html.tn .brand{gap:.6rem;align-items:center}
-html.tn .brand .logo-mark{width:28px;height:24px;margin:0;flex:none}
-html.tn .brand .logo-word{font:600 19px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.14em;margin-top:2px}
-html.tn .site-footer .brand .logo-mark{width:33px;height:28px}
+html.tn .brand .logo-mark{width:30px;height:26px;margin:0;flex:none}
+html.tn .brand .logo-word{font:500 19px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.16em;margin-top:3px}
+html.tn .site-footer .brand .logo-mark{width:35px;height:30px}
 html.tn .site-footer .brand .logo-word{font-size:22px;color:#fff}
 /* Leistungen: keine Ziffern, Zielgruppe als Pille */
 html.tn .svc .card .num{display:none}
@@ -210,5 +210,5 @@ html.tn #ablauf .steps .sn{position:relative}
 html.tn #ablauf .steps .sn::after{position:absolute;inset:0;display:grid;place-items:center}
 html.tn .faq{padding-top:clamp(4.5rem,8vw,7rem)}
 html.tn #ablauf .steps .sn{top:auto;left:auto}
-html.tn .brand .logo-mark .lm-a{stroke-width:2.4px}
-html.tn .brand .logo-mark .lm-b{stroke-width:2.8px}
+html.tn .brand .logo-mark .lm-a{stroke-width:1.3px}
+html.tn .brand .logo-mark .lm-b{stroke-width:1.7px}

@@ -72,9 +72,9 @@ HERO_NEU_JS = '''<script>
 '''
 
 # Kopf/Fuß: Zeichen als SVG, Schriftzug als echter Text (wird vom Browser scharf gerendert, auch auf Bildschirmen mit niedriger Auflösung)
-LOGO_NEU = ('<svg class="logo-mark" aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" shape-rendering="geometricPrecision">'
-            '<path class="lm-a" d="M3 22.5V12.5Q14 1.5 25 12.5V22.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-            '<path class="lm-b" d="M14 7.5V21.5" stroke="#B08D57" stroke-width="2.8" stroke-linecap="round"/></svg>'
+LOGO_NEU = ('<svg class="logo-mark" aria-hidden="true" width="30" height="26" viewBox="0 0 30 26">'
+            '<path class="lm-a" d="M3.5 25V13.5Q15 1.5 26.5 13.5V25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path class="lm-b" d="M15 11V24" stroke="#B08D57" stroke-width="1.7" stroke-linecap="round"/></svg>'
             '<span class="logo-word">IVERIA</span>')
 
 def build_hero_neu():
