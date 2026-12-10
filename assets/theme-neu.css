@@ -200,3 +200,13 @@ html.tn .site-footer .brand .logo-word{font-size:22px;color:#fff}
 html.tn .svc .card .num{display:none}
 html.tn .svc .card .eyebrow{display:inline-block;background:#141414;color:#fff;border-radius:999px;padding:.4rem .85rem;font-size:.85rem;margin-bottom:1.2rem}
 html.tn .svc .card:nth-child(2) .eyebrow{background:#fff;color:#141414}
+/* FAQ klar vom Ablauf getrennt: eigene graue Fläche, Fragen als weiße Felder */
+html.tn .faq{background:#F4F4F2}
+html.tn .faq details{background:#fff}
+html.tn #ablauf{padding-bottom:clamp(4rem,7vw,6rem)}
+html.tn #ablauf .steps .sn{place-items:center;line-height:1}
+html.tn #ablauf .steps .sn::after{display:block;line-height:1}
+html.tn #ablauf .steps .sn{position:relative}
+html.tn #ablauf .steps .sn::after{position:absolute;inset:0;display:grid;place-items:center}
+html.tn .faq{padding-top:clamp(4.5rem,8vw,7rem)}
+html.tn #ablauf .steps .sn{top:auto;left:auto}
