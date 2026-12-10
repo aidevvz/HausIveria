@@ -187,3 +187,6 @@ html.tn .site-footer .brand .logo-neu{height:26px;color:#fff}
 html.tn .hn-name text{font-weight:600;letter-spacing:34px}
 @media (max-width:700px){html.tn .hn-name text{letter-spacing:34px}}
 html.tn .hn-name-sub{font-weight:500;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(16px,2vw,28px);margin-top:.4vw;padding-left:.32em}
+/* Wortmarke unten wie das neue Logo */
+html.tn .wordmark{font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;letter-spacing:.14em;padding-left:.14em}
+html.tn .wordmark span:not(:first-child){text-transform:none}

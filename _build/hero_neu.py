@@ -82,6 +82,7 @@ def build_hero_neu():
          extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
     f = os.path.join(OUT, 'vorschau-start.html'); h = open(f, encoding='utf-8').read()
     h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
+    h = h.replace('Wo aus vier Wänden Zuhause wird.', 'Mehr als vier Wände.')
     open(f, 'w', encoding='utf-8').write(h)
 
 # Neue Texte für die Vorschau (Ton: modern, direkt, Sie-Form). Nur hier, die echte Startseite bleibt unverändert.
