@@ -347,15 +347,27 @@
     if(mobile) ht.to('.h-l2', {opacity:0, duration:.3}, .55);
   }
 
-  /* Vier Wände: Kacheln erscheinen einmal, die jeweilige Wand zeichnet sich (ohne Festhalten) */
-  var pil = $('#pillars');
-  if(pil){
-    $$('.pillar .hi', pil).forEach(function(el){ var L = el.getTotalLength(); gsap.set(el, {strokeDasharray:L, strokeDashoffset:L}); });
-    gsap.from('#walls .grid > div:first-child > *', {opacity:0, y:30, stagger:.1, duration:1, ease:'expo.out', scrollTrigger:{trigger:'#walls', start:'top 80%'}});
-    var pt = gsap.timeline({scrollTrigger:{trigger:pil, start:'top 80%'}});
-    pt.from($$('.pillar', pil), {opacity:0, y:32, stagger:.12, duration:.8, ease:'expo.out'})
-      .to($$('.pillar .hi', pil), {strokeDashoffset:0, stagger:.12, duration:.9, ease:'power2.inOut'}, .25);
-  }
+  /* Vier Wände: Wert wählen, passende Wand leuchtet auf. Wechselt von selbst, bis man selbst klickt. */
+  (function(){
+    var fig = $('.wv-fig'); if(!fig) return;
+    var bs = $$('.wv-b'), keys = bs.map(function(b){ return b.dataset.k; }), cur = 0, timer = null, manual = false;
+    function set(i){
+      cur = i; var k = keys[i]; fig.dataset.k = k;
+      bs.forEach(function(b, n){ b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+      $$('.wv-d', fig).forEach(function(d){ d.hidden = d.dataset.k !== k; });
+    }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    bs.forEach(function(b, n){
+      b.addEventListener('click', function(){ manual = true; stop(); set(n); });
+      b.addEventListener('mouseenter', function(){ if(matchMedia('(hover:hover)').matches){ manual = true; stop(); set(n); } });
+    });
+    if(!reduce && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(e.isIntersecting && !manual && !timer){ fig.classList.add('drawn'); timer = setInterval(function(){ set((cur + 1) % keys.length); }, 3200); }
+        else if(!e.isIntersecting) stop();
+      }); }, {threshold:.45}).observe(fig);
+    } else fig.classList.add('drawn');
+  })();
 
   /* ================= Unterseiten-Hero ================= */
   $$('.phero').forEach(function(ph){

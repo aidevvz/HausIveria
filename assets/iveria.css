@@ -755,22 +755,38 @@ p,li,blockquote{text-wrap:pretty}
 .ablauf-cta{margin-top:3.6rem}
 @media (max-width:600px){.h-cta .btn{width:100%;letter-spacing:.14em;padding-inline:1rem}.h-cta{gap:1rem}}
 
-/* ---------- Vier Wände als Kacheln ---------- */
-.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.pillar{background:var(--paper);padding:2.2rem 2rem 2.4rem;display:grid;align-content:start;gap:.55rem;transition:background-color 400ms var(--ease-out)}
-.pillar svg{width:64px;height:56px;margin-bottom:1.2rem;overflow:visible}
-.pillar .base{fill:none;stroke:rgba(22,21,19,.16);stroke-width:1.6;stroke-linejoin:round}
-.pillar .mid{stroke:var(--bronze);stroke-width:2.2;stroke-linecap:round}
-.pillar .hi{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.pillar .eyebrow{margin:0}
-.pillar b{font:400 1.7rem/1.1 var(--display);color:var(--ink)}
-.pillar p{margin:.3rem 0 0;font-size:.92rem;line-height:1.6;color:var(--ink-mute);max-width:28ch}
-@media (hover:hover) and (pointer:fine){.pillar:hover{background:#fff}}
-@media (max-width:980px){.pillars{margin-top:3rem}}
-@media (max-width:600px){
-  .pillar{padding:1.5rem 1.1rem 1.7rem}
-  .pillar svg{width:40px;height:36px;margin-bottom:.8rem}
-  .pillar b{font-size:1.3rem}
-  .pillar p{font-size:.84rem}
-  .pillar .eyebrow{font-size:.6rem;letter-spacing:.16em}
+/* ---------- Vier Wände: Wertewähler mit Bogen ---------- */
+.wv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
+.wv-copy h2{margin:1.6rem 0 2rem;max-width:14ch}
+.wv-intro{margin:3rem 0 1rem;color:var(--ink-mute);font-size:.95rem}
+.wv-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wv-list li{border-bottom:1px solid var(--line)}
+.wv-b{appearance:none;background:none;border:0;width:100%;text-align:left;padding:1rem 0;cursor:pointer;display:flex;align-items:center;color:rgba(22,21,19,.38);transition:color 400ms var(--ease-out)}
+.wv-b::before{content:"";width:0;height:1px;margin-right:0;background:var(--bronze);transition:width 500ms var(--ease-out),margin-right 500ms var(--ease-out)}
+.wv-t{font:300 clamp(1.7rem,2.6vw,2.4rem)/1.1 var(--display)}
+.wv-b[aria-pressed=true]{color:var(--ink)}
+.wv-b[aria-pressed=true]::before{width:2.4rem;margin-right:1rem}
+@media (hover:hover) and (pointer:fine){.wv-b:hover{color:var(--ink)}}
+.wv-b:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+.wv-fig{margin:0;display:grid;justify-items:center;gap:2.4rem}
+.wv-svg{width:min(100%,420px);height:auto;overflow:visible}
+.wv-svg .seg,.wv-svg .mid{vector-effect:non-scaling-stroke}
+.wv-svg .seg{fill:none;stroke:rgba(22,21,19,.18);stroke-width:1.5px;stroke-linecap:round;transition:stroke 600ms var(--ease-out),stroke-width 600ms var(--ease-out)}
+.wv-svg .mid{stroke:var(--bronze);stroke-width:2.5px;stroke-linecap:round}
+.wv-fig[data-k=w1] .w1,.wv-fig[data-k=w2] .w2,.wv-fig[data-k=w3] .w3,.wv-fig[data-k=arch] .arch{stroke:var(--ink);stroke-width:3px}
+.wv-cap{min-height:3.4em;text-align:center;max-width:30ch}
+.wv-d{margin:0;font:italic 300 clamp(1.25rem,1.8vw,1.6rem)/1.35 var(--display);color:var(--ink);animation:wvIn 600ms var(--ease-out)}
+@keyframes wvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:980px){
+  .wv{grid-template-columns:1fr;gap:3rem}
+  .wv-fig{order:2}
+  .wv-svg{width:min(70%,300px)}
 }
+@media (max-width:600px){
+  .wv-list{display:grid;grid-template-columns:1fr 1fr;border-top:0;gap:0 1rem}
+  .wv-list li{border-bottom:1px solid var(--line)}
+  .wv-b{padding:.8rem 0}
+  .wv-b[aria-pressed=true]::before{width:1.2rem;margin-right:.6rem}
+  .wv-t{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){.wv-d{animation:none}.wv-svg .seg,.wv-b,.wv-b::before{transition:none}}
