@@ -225,8 +225,11 @@
   }
   if(fine && !reduce){
     $$('.magnetic').forEach(function(b){
-      b.addEventListener('pointermove', function(e){ var r=b.getBoundingClientRect(); b.style.translate=((e.clientX-r.left-r.width/2)*.25)+'px '+((e.clientY-r.top-r.height/2)*.35)+'px'; });
-      b.addEventListener('pointerleave', function(){ b.style.transition='translate 600ms cubic-bezier(0.23,1,0.32,1), color 450ms, transform 160ms'; b.style.translate='0 0'; setTimeout(function(){ b.style.transition=''; }, 600); });
+      // Ausgangsposition ohne Verschiebung merken, sonst schaukelt sich der Effekt auf (Button springt hin und her)
+      var base = null, clamp = function(v, m){ return Math.max(-m, Math.min(m, v)); };
+      b.addEventListener('pointerenter', function(){ var t = b.style.translate; b.style.translate = '0 0'; base = b.getBoundingClientRect(); b.style.translate = t; });
+      b.addEventListener('pointermove', function(e){ if(!base) return; b.style.translate = clamp((e.clientX - base.left - base.width/2) * .12, 8) + 'px ' + clamp((e.clientY - base.top - base.height/2) * .3, 6) + 'px'; });
+      b.addEventListener('pointerleave', function(){ base = null; b.style.transition='translate 600ms cubic-bezier(0.23,1,0.32,1), color 450ms, transform 160ms'; b.style.translate='0 0'; setTimeout(function(){ b.style.transition=''; }, 600); });
     });
   }
 
