@@ -86,3 +86,85 @@ html.tn .brand-name{font-family:var(--body);font-weight:650;letter-spacing:-.02e
 html.tn .nav-label,html.tn .lang-switch{font-family:var(--body);letter-spacing:0;text-transform:none}
 html.tn .brand-name small{margin-left:.28em;font-weight:400;letter-spacing:0;font-size:1em}
 html.tn .wordmark{letter-spacing:0}
+
+/* ===== Runde 2: neutrales Schwarz, Kopfzeile, Abschnitte ===== */
+html.tn{--ink:#141414;--ink-soft:#2E2E2C;--ink-mute:#62625F;--paper-warm:#F4F4F2;--paper-dark:#EAEAE7;--line:rgba(20,20,20,.1)}
+html.tn .dark,html.tn .site-footer{background:#141414}
+html.tn .hn-h{background:linear-gradient(90deg,rgba(20,20,20,.55) 0%,#141414 22%,#141414 78%,rgba(20,20,20,.55) 100%);-webkit-background-clip:text;background-clip:text}
+html.tn .hn-sub,html.tn .hn-form input{color:#141414}
+html.tn .hn-form button{background:#141414}
+
+/* Kopfzeile */
+html.tn .site-header .brand svg path,html.tn .site-footer .brand svg path{stroke-width:7}
+html.tn .site-header .brand svg line,html.tn .site-footer .brand svg line{stroke-width:8}
+html.tn .brand-name{font-size:1.3rem;font-weight:700;letter-spacing:-.03em}
+html.tn .brand-name small{color:var(--ink-mute);font-weight:500}
+html.tn .site-footer .brand-name small{color:rgba(255,255,255,.55)}
+html.tn .nav{font:500 1rem/1 var(--body);gap:1.8rem;align-items:center}
+html.tn .nav a::after{display:none}
+html.tn .nav a{opacity:.75}
+html.tn .nav a:hover,html.tn .nav a.active{opacity:1}
+html.tn .nav > a[href$="kontakt.html"]{opacity:1;background:#141414;color:#fff;padding:.75rem 1.2rem;border-radius:999px}
+
+/* Über uns */
+html.tn .walls{padding-block:clamp(5rem,10vw,9rem)}
+html.tn .wv-b[aria-pressed=true]::before{background:#141414;height:3px;border-radius:3px}
+html.tn .wv-svg .mid{stroke:#B08D57}
+
+/* Objekte: runde Karten, Pillen statt Großbuchstaben */
+html.tn .props.feature .prop .meta span:last-child{background:#141414;color:#fff;border-radius:999px;padding:.3rem .75rem;font-size:.8rem}
+html.tn .prop h3{font-weight:650}
+html.tn .prop .pr{color:#141414;font-weight:650}
+
+/* Leistungen: große, runde Karten */
+html.tn .svc .card{border-radius:28px;overflow:hidden}
+html.tn .svc .card:nth-child(odd){background:#F4F4F2}
+html.tn .svc .card:nth-child(2){background:#141414}
+html.tn .svc .card .img{border-radius:0}
+
+/* Leitsatz */
+html.tn .quote{background:#141414}
+html.tn .quote .tagline{max-width:20ch}
+html.tn .quote .arch-line{display:none}
+
+/* Ablauf: Karten statt Linie */
+html.tn #ablauf .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:0;counter-reset:s}
+html.tn #ablauf .steps::before,html.tn #ablauf .steps .bar{display:none}
+html.tn #ablauf .steps li{position:relative;background:#F4F4F2;border-radius:24px;padding:2rem 1.8rem 2.2rem;margin:0}
+html.tn #ablauf .steps .sn{position:static;display:grid;width:44px;height:44px;margin-bottom:2.4rem;background:#141414;color:transparent;box-shadow:none;border-radius:50%;font-size:0;counter-increment:s}
+html.tn #ablauf .steps .sn::after{content:counter(s);color:#fff;font:600 1rem/1 var(--body)}
+html.tn #ablauf .steps h3{font-size:1.5rem;margin-bottom:.6rem}
+html.tn #ablauf .steps p{color:var(--ink-mute)}
+@media (max-width:800px){html.tn #ablauf .steps{grid-template-columns:1fr}}
+
+/* Zahlen: auf hell, Kacheln */
+html.tn .stats{background:#fff;color:#141414}
+html.tn .stats .eyebrow{color:var(--ink-mute)}
+html.tn .stats .sgrid{gap:16px}
+html.tn .stats .stat{background:#F4F4F2;border-radius:24px;padding:2rem 1.8rem;border:0}
+html.tn .stats .stat::before{display:none}
+html.tn .stats .stat span{color:var(--ink-mute)}
+html.tn .stats .stat b{color:#141414}
+html.tn .stats h2{color:#141414}
+html.tn .regions{display:none}
+
+/* FAQ: runde Felder */
+html.tn .faq details{background:#F4F4F2;border-radius:20px;border:0;margin-bottom:10px;padding:0 1.6rem}
+html.tn .faq summary{font-weight:600;font-size:1.15rem}
+html.tn .faq summary .n{display:none}
+html.tn .faq .ans p{color:var(--ink-soft)}
+
+/* Kontakt: abgesetzte dunkle Karte */
+html.tn .cta{background:#fff;padding-block:clamp(3rem,6vw,5rem)}
+html.tn .cta > .wrap{background:#141414;border-radius:32px;padding:clamp(2rem,5vw,4.5rem);color:#fff}
+html.tn .cta .door{border-radius:24px;overflow:hidden}
+html.tn .cta .door img{border-radius:24px}
+
+/* Fußzeile: Wortmarke in normaler Schreibweise, gefüllt */
+html.tn .wordmark{-webkit-text-stroke:0;color:rgba(255,255,255,.06);font-weight:700;letter-spacing:-.05em}
+html.tn .wordmark span:not(:first-child){text-transform:lowercase}
+html.tn .ftop .fh{color:rgba(255,255,255,.5)}
+html.tn .faq summary{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;grid-template-columns:none;padding-block:1.3rem}
+html.tn .faq summary > span:nth-child(2){flex:1;min-width:0}
+html.tn .cta > .wrap{width:calc(100% - 2 * var(--gut));max-width:1440px}
+html.tn .stats .stat b{font-size:clamp(3rem,6vw,6rem)}
