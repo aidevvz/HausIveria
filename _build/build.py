@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261210d"
+V = "20261210e"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -20,7 +20,7 @@ def obj_stat(fallback):
     n = OBJ if OBJ is not None else fallback
     return (n, "+", f"{n}+", "Vermittelte Objekte")
 
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161513'/%3E%3Cpath d='M 22 80 L 22 50 Q 50 22 78 50 L 78 80' fill='none' stroke='%23FAFAF7' stroke-width='1.4' stroke-linecap='round'/%3E%3Cline x1='50' y1='38' x2='50' y2='78' stroke='%23B08D57' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"
+# Favicons: /favicon.svg, /favicon.ico, /apple-touch-icon.png, /icon-192.png, /icon-512.png (aus dem Originallogo Images/logo/iveria-logo-bogen.svg)
 FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
 LOGO = lambda stroke="currentColor": f'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M 22 80 L 22 50 Q 50 22 78 50 L 78 80" fill="none" stroke="{stroke}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="38" x2="50" y2="78" stroke="#B08D57" stroke-width="1.8" stroke-linecap="round"/></svg>'
 ARR = '<span class="ar">→</span>'
