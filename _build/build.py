@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261210j"
+V = "20261210k"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -398,13 +398,13 @@ index_main = f'''<section class="hero" id="hero" aria-label="Wo aus vier Wänden
   </div>
 </section>
 
-<section class="pad" id="objekte">
+<section class="dark pad objekte-home" id="objekte">
   <div class="wrap">
     <div class="head-split">
       <div><p class="eyebrow">Aktuelle Objekte</p><h2 class="h-xl" data-split>Eine Auswahl unserer <em>Vermittlungen</em>.</h2></div>
       <a href="kaufen.html" class="link">Alle Objekte {ARR}</a>
     </div>
-    <div class="props stagger">
+    <div class="props arches">
       <a href="kaufen.html" class="prop" data-cursor="Ansehen">
         <div class="ph"><img src="Images/objekt-altbau-stadtpark.webp" alt="Altbauzimmer mit Stuck und Luster" loading="lazy"></div>
         <div class="meta"><span>1010 Wien · Stadtpark</span><span>Kauf</span></div>
