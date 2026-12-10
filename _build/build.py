@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261210c"
+V = "20261210d"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -366,7 +366,7 @@ INTRO = '''<div class="intro" id="intro" aria-hidden="true">
 </div>
 '''
 index_main = f'''<section class="hero" id="hero" aria-label="Wo aus vier Wänden Zuhause wird">
-  <div class="h-window" id="hWin"><img src="Images/hero-kaufen.webp" alt="Gründerzeithaus in Wien im Abendlicht" fetchpriority="high"></div>
+  <div class="h-window" id="hWin"><img src="Images/hero-start.webp" alt="Gründerzeithaus in Wien im Abendlicht" fetchpriority="high"></div>
   <h1 class="sr">Wo aus vier Wänden Zuhause wird.</h1>
   <div class="h-line h-l1 wrap" aria-hidden="true"><span class="in">Wo aus vier Wänden</span></div>
   <div class="h-line h-l2 wrap" aria-hidden="true"><span class="in"><em>Zuhause</em> wird.</span></div>
@@ -513,7 +513,7 @@ index_main = f'''<section class="hero" id="hero" aria-label="Wo aus vier Wänden
 '''
 page("index.html","index","Iveria Immobilien · Immobilienmakler in Wien",
      "Iveria Immobilien — persönliche Immobilienvermittlung und Projektvermarktung in Wien und Niederösterreich. Wo aus vier Wänden Zuhause wird.",
-     index_main, preload="Images/hero-kaufen.webp", wa_wait=True,
+     index_main, preload="Images/hero-start.webp", wa_wait=True,
      schema=[{"@context":"https://schema.org","@type":"WebSite","@id":f"{DOMAIN}/#website","url":DOMAIN+"/","name":cfg('markenname'),"inLanguage":"de-AT","publisher":{"@id":ORG_ID}}])
 
 # =====================================================================
