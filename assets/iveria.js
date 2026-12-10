@@ -198,6 +198,7 @@
         });
     });
     apply(); show(0);
+    try { var pre = sessionStorage.getItem('bw-ort'); var fo = $('#bw-bezirk-ort'); if(pre && fo && !fo.value){ fo.value = pre; sessionStorage.removeItem('bw-ort'); } } catch(e){}
   })();
 
   /* ---------- FAQ weich öffnen ---------- */

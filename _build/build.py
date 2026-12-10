@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261210l"
+V = "20261210m"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -28,6 +28,7 @@ exec(compile(open(os.path.join(HERE, 'ratgeber.py'), encoding='utf-8').read(), '
 exec(compile(open(os.path.join(HERE, 'standorte.py'), encoding='utf-8').read(), 'standorte.py', 'exec'))  # Standorte: lädt STANDORTE, definiert build_standorte()
 exec(compile(open(os.path.join(HERE, 'i18n.py'), encoding='utf-8').read(), 'i18n.py', 'exec'))  # Sprachen EN/RU: lädt I18N, definiert build_i18n()
 exec(compile(open(os.path.join(HERE, 'bewertungstool.py'), encoding='utf-8').read(), 'bewertungstool.py', 'exec'))  # Bewertungs-Assistent, definiert build_bewertungstool()
+exec(compile(open(os.path.join(HERE, 'hero_neu.py'), encoding='utf-8').read(), 'hero_neu.py', 'exec'))  # Vorschau neuer Start-Hero
 ARCHLINE = '<svg class="arch-line" viewBox="0 0 100 70" aria-hidden="true"><path d="M 22 68 L 22 38 Q 50 10 78 38 L 78 68"/><path d="M 50 26 L 50 66" style="stroke-width:1.4"/></svg>'
 
 def head(title, desc, preload=None, canonical=None, schema=(), noindex=False, og_type='website', og_image=None, og_image_alt=None, article_times=None, extra_head='',
@@ -959,6 +960,7 @@ for _f in glob.glob(os.path.join(OUT, 'ratgeber', '*.html')):   # nicht mehr ver
 build_standorte()
 build_i18n()
 build_bewertungstool()
+build_hero_neu()
 
 # lastmod: Datum der letzten inhaltlichen Änderung (Hash des <main>-Inhalts, gemerkt in _build/lastmod.json).
 # Ratgeber-Artikel nehmen updated/date aus dem Front-Matter, die Übersicht das neueste Artikeldatum.
