@@ -17,8 +17,8 @@ HERO_NEU = '''<section class="hn" id="hn" aria-labelledby="hn-h">
     <picture class="hn-house" id="hnHouse"><source media="(max-width:700px)" srcset="Images/neubau-haus-m.webp"><img src="Images/neubau-haus.webp" alt="Moderner Wohnneubau in der Abenddämmerung"></picture>
     <div class="hn-name" id="hnName" aria-hidden="true">
       <svg viewBox="0 0 1000 300"><defs><pattern id="hnPat" patternUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300"><image href="Images/neubau-fassade.webp" x="0" y="-20" width="1000" height="340" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
-        <text class="f" x="500" y="245" text-anchor="middle" fill="url(#hnPat)">Iveria</text>
-        <text class="o" x="500" y="245" text-anchor="middle">Iveria</text>
+        <text class="f" x="517" y="245" text-anchor="middle" fill="url(#hnPat)">IVERIA</text>
+        <text class="o" x="517" y="245" text-anchor="middle">IVERIA</text>
       </svg>
       <p class="hn-name-sub">Immobilien</p>
     </div>
@@ -71,6 +71,8 @@ HERO_NEU_JS = '''<script>
 </script>
 '''
 
+LOGO_NEU = open(os.path.join(SRC, 'Images/logo/neu/iveria-logo-dunkel.svg'), encoding='utf-8').read().replace('#141414', 'currentColor').replace('<svg ', '<svg class="logo-neu" ')
+
 def build_hero_neu():
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'
     rest = index_main[index_main.index('</section>') + len('</section>'):]   # alles nach dem alten Hero
@@ -78,3 +80,6 @@ def build_hero_neu():
     page("vorschau-start.html", "index", "Vorschau Startseite · Iveria Immobilien", "Vorschau des neuen Startbereichs.", main,
          preload="Images/himmel.webp", noindex=True,
          extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
+    f = os.path.join(OUT, 'vorschau-start.html'); h = open(f, encoding='utf-8').read()
+    h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
+    open(f, 'w', encoding='utf-8').write(h)

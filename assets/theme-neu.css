@@ -181,3 +181,9 @@ html.tn .stats .stat b{font-size:clamp(3rem,6vw,6rem)}
 .hn-fade{position:absolute;left:0;right:0;bottom:0;height:45%;z-index:7;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 70%);opacity:0;pointer-events:none}
 @media (max-width:700px){.hn{height:240svh}.hn-name{top:34%}.hn-name text{letter-spacing:-3px}}
 @media (prefers-reduced-motion:reduce){.hn-name{opacity:1;position:relative;left:auto;transform:none;margin:4rem auto}.hn-name .f,.hn-name-sub{opacity:1}.hn-name .o{display:none}}
+/* Neues Logo (Variante B) */
+html.tn .brand .logo-neu{height:22px;width:auto;display:block}
+html.tn .site-footer .brand .logo-neu{height:26px;color:#fff}
+html.tn .hn-name text{font-weight:600;letter-spacing:34px}
+@media (max-width:700px){html.tn .hn-name text{letter-spacing:34px}}
+html.tn .hn-name-sub{font-weight:500;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(16px,2vw,28px);margin-top:.4vw;padding-left:.32em}
