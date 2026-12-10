@@ -168,3 +168,16 @@ html.tn .faq summary{display:flex;align-items:center;justify-content:space-betwe
 html.tn .faq summary > span:nth-child(2){flex:1;min-width:0}
 html.tn .cta > .wrap{width:calc(100% - 2 * var(--gut));max-width:1440px}
 html.tn .stats .stat b{font-size:clamp(3rem,6vw,6rem)}
+
+/* Hero, Teil 2: Name zeichnet sich, Gebäude verblasst, Wolken */
+.hn{height:280vh;height:280svh}
+.hn-name{position:absolute;left:50%;top:30%;z-index:5;width:min(1100px,92vw);transform:translate3d(-50%,0,0);opacity:0;text-align:center;pointer-events:none}
+.hn-name svg{display:block;width:100%;height:auto;overflow:visible}
+.hn-name text{font:700 260px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-4px}
+.hn-name .o{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:1600;stroke-dashoffset:1600;paint-order:stroke}
+.hn-name .f{opacity:0}
+.hn-name-sub{margin:-1.2vw 0 0;font:650 clamp(28px,4.2vw,64px)/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.04em;color:#141414;opacity:0}
+.hn-mist{z-index:6;transform-origin:50% 100%}
+.hn-fade{position:absolute;left:0;right:0;bottom:0;height:45%;z-index:7;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 70%);opacity:0;pointer-events:none}
+@media (max-width:700px){.hn{height:240svh}.hn-name{top:34%}.hn-name text{letter-spacing:-3px}}
+@media (prefers-reduced-motion:reduce){.hn-name{opacity:1;position:relative;left:auto;transform:none;margin:4rem auto}.hn-name .f,.hn-name-sub{opacity:1}.hn-name .o{display:none}}

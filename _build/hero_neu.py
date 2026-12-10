@@ -15,7 +15,15 @@ HERO_NEU = '''<section class="hn" id="hn" aria-labelledby="hn-h">
       <p class="hn-trust">Kostenlos und unverbindlich. Persönlich geprüft.</p>
     </div>
     <picture class="hn-house" id="hnHouse"><source media="(max-width:700px)" srcset="Images/neubau-haus-m.webp"><img src="Images/neubau-haus.webp" alt="Moderner Wohnneubau in der Abenddämmerung"></picture>
+    <div class="hn-name" id="hnName" aria-hidden="true">
+      <svg viewBox="0 0 1000 300"><defs><pattern id="hnPat" patternUnits="userSpaceOnUse" x="0" y="0" width="1000" height="300"><image href="Images/neubau-fassade.webp" x="0" y="-20" width="1000" height="340" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+        <text class="f" x="500" y="245" text-anchor="middle" fill="url(#hnPat)">Iveria</text>
+        <text class="o" x="500" y="245" text-anchor="middle">Iveria</text>
+      </svg>
+      <p class="hn-name-sub">Immobilien</p>
+    </div>
     <div class="hn-mist" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hn-fade" aria-hidden="true"></div>
   </div>
 </section>
 '''
@@ -36,13 +44,26 @@ HERO_NEU_JS = '''<script>
   });
   if(reduce) return;
   var house=document.getElementById('hnHouse'), copy=document.getElementById('hnCopy'), sky=hn.querySelector('.hn-sky img'), ticking=false;
+  var name=document.getElementById('hnName'), outl=name.querySelector('.o'), fill=name.querySelector('.f'), nsub=name.querySelector('.hn-name-sub'), mist=hn.querySelector('.hn-mist'), fade=hn.querySelector('.hn-fade');
+  function seg(p,a,b){ return Math.min(1,Math.max(0,(p-a)/(b-a))); }
   function upd(){
     ticking=false;
     var r=hn.getBoundingClientRect(), span=hn.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/Math.max(span,1)));
-    house.style.transform='translate3d(-50%,'+(-p*38)+'vh,0) scale('+(1+p*.06)+')';
-    copy.style.transform='translate3d(0,'+(-p*8)+'vh,0)';
-    copy.style.opacity=String(Math.max(0,1-p*1.5));
+    var rise=seg(p,0,.32), draw=seg(p,.22,.5), swap=seg(p,.45,.66), cloud=seg(p,.66,1);
+    house.style.transform='translate3d(-50%,'+(-rise*38)+'vh,0) scale('+(1+rise*.06)+')';
+    house.style.opacity=String(1-swap);
+    copy.style.transform='translate3d(0,'+(-rise*8)+'vh,0)';
+    copy.style.opacity=String(Math.max(0,1-rise*2.2));
     sky.style.transform='translate3d(0,'+(p*6)+'vh,0) scale(1.06)';
+    name.style.opacity=String(draw>0?1:0);
+    outl.style.strokeDashoffset=String(1600*(1-draw));
+    outl.style.opacity=String(1-swap*.9);
+    fill.style.opacity=String(swap);
+    nsub.style.opacity=String(swap); nsub.style.transform='translate3d(0,'+((1-swap)*20)+'px,0)';
+    name.style.transform='translate3d(-50%,'+(-cloud*6)+'vh,0)';
+    mist.style.transform='translate3d(0,'+(-cloud*30)+'vh,0) scale('+(1+cloud*.6)+')';
+    mist.style.opacity=String(.75+cloud*.25);
+    fade.style.opacity=String(seg(p,.8,1));
   }
   addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
   addEventListener('resize',upd); upd();
@@ -56,4 +77,4 @@ def build_hero_neu():
     main = HERO_NEU.replace('</form>', orte + '</form>') + rest + HERO_NEU_JS
     page("vorschau-start.html", "index", "Vorschau Startseite · Iveria Immobilien", "Vorschau des neuen Startbereichs.", main,
          preload="Images/himmel.webp", noindex=True,
-         extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
+         extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
