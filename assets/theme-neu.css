@@ -196,3 +196,7 @@ html.tn .brand .logo-mark{width:auto;height:24px;margin:0;flex:none}
 html.tn .brand .logo-word{font:600 19px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.14em;margin-top:2px}
 html.tn .site-footer .brand .logo-mark{height:28px}
 html.tn .site-footer .brand .logo-word{font-size:22px;color:#fff}
+/* Leistungen: keine Ziffern, Zielgruppe als Pille */
+html.tn .svc .card .num{display:none}
+html.tn .svc .card .eyebrow{display:inline-block;background:#141414;color:#fff;border-radius:999px;padding:.4rem .85rem;font-size:.85rem;margin-bottom:1.2rem}
+html.tn .svc .card:nth-child(2) .eyebrow{background:#fff;color:#141414}
