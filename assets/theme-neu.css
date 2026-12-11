@@ -292,3 +292,15 @@ html.tn-serif .hn-h{font-size:clamp(3rem,7vw,7rem);max-width:none;white-space:no
 @media (max-width:700px){html.tn-serif .hn-h{white-space:normal;font-size:clamp(3rem,13vw,4.4rem)}}
 html.tn-serif .hn-name text{font-weight:600;letter-spacing:30px}
 html.tn-serif #ablauf .steps .sn::after{font-family:var(--body);font-weight:600;font-size:clamp(4.5rem,8vw,7rem);-webkit-text-stroke:1.4px var(--ink)}
+
+/* Über uns: Himmelsfenster statt Bogen-Strichzeichnung */
+html.tn .wv{align-items:stretch}
+html.tn .wv-copy{align-self:center}
+html.tn .wv-fig{position:relative;width:100%;max-width:600px;justify-self:end;min-height:540px;border-radius:28px;overflow:hidden;background:#cddbe5 url(/Images/himmel.webp) center 25%/cover;display:flex;align-items:flex-end;padding:clamp(28px,3.4vw,48px);gap:0}
+html.tn .wv-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.78) 68%,#fff 100%)}
+html.tn .wv-svg{display:none}
+html.tn .wv-cap{position:relative;z-index:1;text-align:left;max-width:none;min-height:0}
+html.tn .wv-d{font:600 clamp(1.7rem,2.6vw,2.5rem)/1.12 var(--body);letter-spacing:-.035em;color:var(--ink);max-width:16ch}
+html.tn .wv-b[aria-pressed=true]::before{background:var(--bronze,#B08D57);height:3px}
+@media (max-width:900px){html.tn .wv-fig{min-height:380px;max-width:none;justify-self:stretch}}
+html.tn .wv-fig::after{background:linear-gradient(180deg,rgba(241,245,248,0) 30%,rgba(241,245,248,.85) 68%,#F1F5F8 100%)}
