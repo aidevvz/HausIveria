@@ -350,3 +350,10 @@ html.tn #ablauf .steps h3{grid-column:2;margin:.2rem 0 .5rem}
 html.tn #ablauf .steps p{grid-column:2;margin:0;max-width:44ch}
 @media (max-width:900px){html.tn #ablauf .wrap{grid-template-columns:1fr;grid-template-areas:"head" "steps" "cta"}html.tn #ablauf .head-split{position:static;margin-bottom:1.5rem}}
 html.tn #ablauf .steps li{padding-left:0;padding-right:0;text-align:left}html.tn #ablauf .steps .sn{justify-self:start;text-align:left}
+
+/* Footer-Wortmarke wie im Hero: Neubau im Hintergrund, IVERIA als weißer Umriss */
+html.tn .tn-foot .wordmark{position:relative;overflow:hidden;border-radius:28px;padding:clamp(1.5rem,3vw,3rem) 0 clamp(1rem,2vw,2rem);background:url(/Images/neubau-haus.webp) 50% 28%/115% auto no-repeat,url(/Images/himmel.webp) center 20%/cover;text-align:center}
+html.tn .tn-foot .wordmark span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:transparent;-webkit-text-stroke:clamp(1.2px,.18vw,2.5px) #fff}
+@media (max-width:700px){html.tn .tn-foot .wordmark{background-size:200% auto,cover;background-position:50% 30%,center}}
+html.tn .tn-foot .wordmark{background:none;border-radius:0;padding:clamp(1rem,2vw,2rem) 0 0;font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;letter-spacing:.13em;padding-left:.13em}
+html.tn .tn-foot .wordmark span{-webkit-text-stroke:clamp(1px,.12vw,1.8px) #141414}
