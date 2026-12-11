@@ -357,3 +357,4 @@ html.tn .tn-foot .wordmark span{background:none;-webkit-background-clip:border-b
 @media (max-width:700px){html.tn .tn-foot .wordmark{background-size:200% auto,cover;background-position:50% 30%,center}}
 html.tn .tn-foot .wordmark{background:none;border-radius:0;padding:clamp(1rem,2vw,2rem) 0 0;font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;letter-spacing:.13em;padding-left:.13em}
 html.tn .tn-foot .wordmark span{-webkit-text-stroke:clamp(1px,.12vw,1.8px) #141414}
+html.tn .tn-foot .wordmark span{-webkit-text-stroke-color:rgba(20,20,20,.22)}
