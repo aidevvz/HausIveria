@@ -370,3 +370,5 @@ html.tn .tn-foot .wordmark{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgb
 .hn-mist{display:none}
 @media (prefers-reduced-motion:reduce){.hn{height:auto}.hn-name .o{display:none}.hn-clouds{position:absolute}}
 .hn-clouds::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:160vh;background:#fff}
+.hn{height:385vh;height:385svh}
+@media (max-width:700px){.hn{height:320svh}}
