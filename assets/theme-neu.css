@@ -378,3 +378,11 @@ html.tn .tn-foot .wordmark{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgb
 .hn-clouds{top:0;bottom:auto;height:46vh;opacity:1}
 .hn-clouds{height:50vh}.hn-clouds img{object-fit:fill}
 @media (max-width:700px){.hn-clouds{height:34vh}}
+
+/* FIND-Prinzip: eine durchgehende Zeitachse, Haus wächst von unten */
+.hn{height:420vh;height:420svh}
+@media (max-width:700px){.hn{height:360svh}}
+.hn-house{transform-origin:50% 100%}
+.hn-fade{display:none}
+html.tn #walls{padding-top:clamp(2rem,5vw,4rem)}
+.hn-clouds{left:-6%;right:-14%}

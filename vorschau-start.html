@@ -243,37 +243,44 @@
   var maskUrl='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgMask)+'")';
   fillL.style.webkitMaskImage=maskUrl; fillL.style.maskImage=maskUrl;
   function seg(p,a,b){ return Math.min(1,Math.max(0,(p-a)/(b-a))); }
-  function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+  function po(t){ return 1-(1-t)*(1-t); }   // wie GSAP-Standard (power1.out)
   function upd(){
     ticking=false;
-    var r=hn.getBoundingClientRect(), span=hn.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/Math.max(span,1))), H=stage.clientHeight;
-    var out=seg(p,0,.05), draw=seg(p,.055,.65), swap=ease(seg(p,.66,.78)), cloud=ease(seg(p,.84,1));
-    // Haus steigt aus den Wolken und steigt danach langsam weiter (innen in den Buchstaben sichtbar)
-    var up=ease(seg(p,0,.5))*34 + seg(p,.5,1)*34;
-    var tf='translate3d(-50%,'+(-up)+'vh,0) scale('+(1+Math.min(up,34)/34*.05)+')';
+    // Eine Zeitachse über den ganzen Abschnitt, bis sein Ende oben aus dem Bild ist (wie FIND: start top top, end bottom top).
+    var r=hn.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/hn.offsetHeight)), H=stage.clientHeight;
+    // Durchgehend: Haus steigt und wächst, Wolken steigen, Himmel driftet. Nie Stillstand.
+    var g=po(p), up=g*58, sc=1+g*.3;
+    var tf='translate3d(-50%,'+(-up)+'%,0) scale('+sc+')';
     house.style.transform=tf; twin.style.transform=tf;
-    house.style.opacity=String(1-swap);
-    copy.style.transform='translate3d(0,'+(-out*6)+'vh,0)'; copy.style.opacity=String(1-out); copy.style.visibility=out>=1?'hidden':'visible';
-    sky.style.transform='translate3d(0,'+(p*6)+'vh,0) scale(1.06)';
-    name.style.opacity=String(draw>0?1:0);
-    letters.forEach(function(l,i){ var t=seg(draw,i*.09,i*.09+.55); l.style.strokeDashoffset=String(1-ease(t)); });
-    outl.style.opacity=String(1-swap*.85);
-    nsub.style.opacity=String(swap); nsub.style.transform='translate3d(0,'+((1-swap)*20)+'px,0)';
-    name.style.transform='translate3d(-50%,'+(-cloud*8)+'vh,0)';
+    sky.style.transform='translate3d(0,'+(p*8)+'vh,0) scale(1.06)';
+    // Überschrift: verblasst in den ersten 20 %, rutscht über die ganze Zeit leicht weg
+    var out=po(seg(p,0,.2));
+    copy.style.opacity=String(1-out); copy.style.visibility=out>=1?'hidden':'visible';
+    copy.style.transform='translate3d(0,'+(g*20)+'%,0) scale('+(1-g*.1)+')';
+    // Name: zeichnet sich von 10 bis 40 %, Buchstabe für Buchstabe leicht versetzt
+    var draw=seg(p,.1,.42);
+    name.style.opacity=String(p>=.1?1:0);
+    letters.forEach(function(l,i){ var t=seg(draw,i*.08,i*.08+.6); l.style.strokeDashoffset=String(1-po(t)); });
+    outl.style.opacity=String(1-po(seg(p,.3,.48)));
+    // Füllung: das Haus erscheint in den Buchstaben (30 bis 40 %), außen verschwindet es
+    var fillA=po(seg(p,.3,.4));
+    fillL.style.opacity=String(fillA); house.style.opacity=String(1-fillA);
+    nsub.style.opacity=String(po(seg(p,.34,.46))); nsub.style.transform='translate3d(0,'+((1-po(seg(p,.34,.46)))*20)+'px,0)';
     var b=nsvg.getBoundingClientRect(), so=stage.getBoundingClientRect();
-    fillL.style.opacity=String(swap);
     var mp=(b.left-so.left)+'px '+(b.top-so.top)+'px', ms=b.width+'px '+b.height+'px';
     fillL.style.webkitMaskPosition=mp; fillL.style.maskPosition=mp; fillL.style.webkitMaskSize=ms; fillL.style.maskSize=ms;
-    // Wolkenbank: dichter Teil liegt immer über dem Fuß des Hauses, egal wie groß der Bildschirm ist
+    // Wolken: liegen über dem Hausfuß, steigen dann gleichmäßig auf und decken unten ab, wenn der nächste Abschnitt kommt
     var hr=house.getBoundingClientRect(), bankH=clouds.offsetHeight;
-    var foot=hr.top-so.top+hr.height*.8, y=Math.min(H-bankH*.62, foot-bankH*.5);
-    if(swap>=1) y=H-bankH*.62; else y=y*(1-swap)+(H-bankH*.62)*swap;
-    y=Math.max(y,H*.45) - cloud*H*.95;
-    clouds.style.transform='translate3d(0,'+y+'px,0) scale('+(1+cloud*.2)+')';
-    fade.style.opacity=String(seg(p,.93,1));
+    var foot=hr.top-so.top+hr.height*.8, yT=Math.max(H*.45, Math.min(H-bankH*.62, foot-bankH*.5));
+    var k=seg(p,.28,.78), y=yT*(1-k)+(H*.3)*k;
+    clouds.style.transform='translate3d('+(-p*7)+'%,'+y+'px,0)';
   }
-  addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
-  addEventListener('resize',upd); upd();
+  // Im selben Takt wie das weiche Scrollen (Lenis über GSAP) rechnen, sonst läuft der Hero ein Bild hinterher
+  var last=-1, onTicker=false;
+  function tick(){ var y=window.scrollY; if(y!==last){ last=y; upd(); } }
+  addEventListener('scroll',function(){ if(!onTicker && !ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
+  addEventListener('load',function(){ if(window.gsap && gsap.ticker){ gsap.ticker.add(tick); onTicker=true; } upd(); });
+  addEventListener('resize',function(){ last=-1; upd(); }); upd();
 })();
 </script>
 
