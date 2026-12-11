@@ -213,3 +213,61 @@ html.tn .brand{align-items:baseline;gap:.6rem}
 html.tn .brand .logo-mark{width:24px;height:18px;margin:0;align-self:baseline;overflow:visible;flex:none}
 html.tn .brand .logo-word{margin-top:0;line-height:1}
 html.tn .site-footer .brand .logo-mark{width:28px;height:21px}
+
+/* ===== Himmel-Linie: Rest der Seite spricht die Sprache des Heros ===== */
+html.tn{--paper-warm:#F1F5F8;--sky-wash:#E9F0F5;--sky-ink:#7AAAC8}
+/* Himmel + Neubau als wiederkehrende Figur */
+html.tn .skyfig{position:absolute;inset:0;overflow:hidden;background:#cddbe5}
+html.tn .skyfig .sf-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.tn .skyfig .sf-house{position:absolute;left:50%;bottom:-14%;width:92%;height:auto;transform:translateX(-50%);object-fit:contain;inset:auto auto -14% 50%}
+html.tn .skyfig .sf-mist{position:absolute;left:-10%;right:-10%;bottom:-8%;height:38%;background:radial-gradient(60% 100% at 30% 100%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),radial-gradient(50% 90% at 80% 100%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+html.tn .card .img .skyfig img.sf-house{position:absolute;inset:auto auto -14% 50%;width:92%;height:auto}
+/* Leistungen: hell, keine schwarze Karte, keine Pillen */
+html.tn .svc .card,html.tn .svc .card:nth-child(odd),html.tn .svc .card:nth-child(2){background:var(--paper-warm);color:var(--ink)}
+html.tn .svc .card:nth-child(2){background:var(--sky-wash)}
+html.tn .svc .card .eyebrow,html.tn .svc .card:nth-child(2) .eyebrow{display:block;background:none;color:var(--ink-mute);padding:0;border-radius:0;font-size:.95rem;margin-bottom:.4rem}
+html.tn .svc .card:nth-child(2) p,html.tn .svc .card:nth-child(2) li,html.tn .svc .card:nth-child(2) a{color:var(--ink)}
+html.tn .svc .card li{border-top-color:rgba(20,20,20,.1)}
+/* Versprechen: Himmelsweiß, Satz füllt sich beim Scrollen von unten wie das Haus im Hero */
+html.tn .tn-quote{background:linear-gradient(180deg,#fff 0%,var(--sky-wash) 100%);color:var(--ink);padding-block:clamp(6rem,14vw,11rem)}
+html.tn .tn-quote .eyebrow{color:var(--ink-mute)}
+html.tn .tn-quote .tagline{--q:0%;max-width:18ch;font:600 clamp(2.4rem,5.4vw,5rem)/1.04 var(--body);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px var(--ink);background:linear-gradient(0deg,var(--ink) var(--q),transparent var(--q));-webkit-background-clip:text;background-clip:text}
+html.tn .tn-quote .tagline .w{color:transparent}
+/* Ablauf: keine grauen Kästen, große Umrissziffern wie der Name im Hero */
+html.tn #ablauf .steps{gap:clamp(24px,3vw,48px)}
+html.tn #ablauf .steps li{background:none;border-radius:0;padding:1.6rem 0 0;border-top:1.5px solid var(--ink)}
+html.tn #ablauf .steps .sn{display:block;width:auto;height:auto;background:none;border-radius:0;margin-bottom:1.4rem;position:static}
+html.tn #ablauf .steps .sn::after{position:static;display:block;content:counter(s);font:600 clamp(4.5rem,8vw,7rem)/.9 var(--body);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+/* FAQ auf kühlem Weiß */
+html.tn .faq{background:var(--paper-warm)}
+html.tn .faq details{background:#fff}
+/* Abschluss: Himmel als Klammer zum Hero, das Haus steigt rechts wieder auf */
+html.tn .tn-cta{position:relative;overflow:hidden;background:#cddbe5;color:var(--ink);padding-block:clamp(6rem,12vw,10rem) clamp(14rem,30vw,22rem)}
+html.tn .tn-cta > .wrap{position:relative;z-index:2;background:none;color:var(--ink);padding:0;border-radius:0;width:auto}
+html.tn .tn-cta .grid{grid-template-columns:minmax(0,1fr)}
+html.tn .tn-cta h2{max-width:12ch}
+html.tn .tn-cta .lead{max-width:36ch;color:var(--ink-soft)}
+html.tn .tn-cta .eyebrow{color:var(--ink-soft)}
+html.tn .tn-cta .btn.solid{background:var(--ink);color:#fff}
+html.tn .tn-cta .btn:not(.solid){background:rgba(255,255,255,.55);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+html.tn .cta-sky{z-index:0}
+html.tn .cta-sky::before{content:"";position:absolute;inset:0 0 auto 0;height:38%;z-index:2;background:linear-gradient(180deg,#fff,rgba(255,255,255,0))}
+html.tn .cta-sky .sf-house{left:auto;right:-4%;bottom:-6%;width:min(980px,62vw);transform:none}
+html.tn .cta-sky .sf-mist{z-index:3}
+@media (max-width:800px){html.tn .cta-sky .sf-house{width:120vw;right:-30vw}html.tn .tn-cta{padding-bottom:62vw}}
+/* Fuß: hell, IVERIA mit Himmel gefüllt wie der Name im Hero mit Fassade */
+html.tn .tn-foot{background:#fff;color:var(--ink);border-top:1px solid rgba(20,20,20,.08)}
+html.tn .tn-foot .ftop p,html.tn .tn-foot .ftop ul,html.tn .tn-foot .muted{color:var(--ink-mute)}
+html.tn .tn-foot .ftop a{color:var(--ink)}
+html.tn .tn-foot .ftop .fh{color:var(--ink-mute);letter-spacing:0;text-transform:none;font-size:.9rem}
+html.tn .tn-foot .brand,html.tn .tn-foot .brand .logo-word{color:var(--ink)}
+html.tn .tn-foot .wordmark span{color:transparent;background:linear-gradient(180deg,#7AAAC8 0%,#A9C3D4 55%,#E3EAEF 100%);-webkit-background-clip:text;background-clip:text}
+html.tn .tn-foot .fbot{color:var(--ink-mute)}
+html.tn .tn-foot .fbot em{color:var(--ink)}
+html.tn .tn-cta > .wrap{width:calc(100% - 2 * var(--gut));max-width:1440px;margin-inline:auto}
+html.tn .cta-sky::after{content:"";position:absolute;inset:auto 0 0 0;height:26%;z-index:4;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 92%)}
+html.tn .tn-quote{background:linear-gradient(180deg,#fff 0%,var(--sky-wash) 45%,var(--sky-wash) 60%,#fff 100%)}
+html.tn .tn-foot{border-top:0}
+html.tn .svc .card{opacity:1 !important}
+html.tn .skyfig .sf-house,html.tn .card .img .skyfig img.sf-house{left:4%;right:auto;transform:none;transform-origin:50% 100%}
+html.tn #ablauf .steps .sn,html.tn #ablauf .steps .sn::after{text-align:left}

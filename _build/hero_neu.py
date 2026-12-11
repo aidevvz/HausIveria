@@ -94,6 +94,35 @@ document.querySelectorAll('.brand .logo-mark').forEach(function(g){
  c.setAttribute('d','M'+(bl+b/2)+' '+yi+'V'+H);c.style.strokeWidth=b;});}
 draw();if(document.fonts)document.fonts.ready.then(draw);addEventListener('resize',draw);addEventListener('load',draw);})();</script>"""
 
+
+# Rest der Vorschau an die Hero-Sprache angleichen: helle Tagesbilder, kühles Himmelsweiß statt Schwarz,
+# Himmel + Neubau als wiederkehrende Figur, Umrissschrift als Motiv.
+SKYFIG = ('<div class="skyfig{cls}"><img class="sf-sky" src="Images/himmel.webp" alt="" loading="lazy">'
+          '<img class="sf-house" src="Images/neubau-haus.webp" alt="{alt}" loading="lazy"><i class="sf-mist" aria-hidden="true"></i></div>')
+HARMONIZE = [
+    ('<div class="img"><img width="2560" height="1435" src="Images/hero-bautraeger.webp" alt="Neues Wohnprojekt in der Abenddämmerung" loading="lazy"></div>',
+     '<div class="img">' + SKYFIG.format(cls='', alt='Neues Wohnhaus vor hellem Himmel') + '</div>'),
+    ('src="Images/hero-bewertung.webp" alt="Gründerzeitfassade mit schmiedeeisernem Balkon"',
+     'src="Images/eigentuemer-index.webp" alt="Helles Wohnzimmer in einer Neubauwohnung"'),
+    ('<section class="dark pad quote">', '<section class="pad quote tn-quote" id="versprechen">'),
+    ('<section class="cta dark pad">', '<section class="cta pad tn-cta">' + SKYFIG.format(cls=' cta-sky', alt='')),
+    ('<div class="door"><img width="2560" height="1435" src="Images/hero-kontakt.webp" alt="Eingangsportal mit Bogentür am Abend" loading="lazy"></div>', ''),
+    ('<footer class="site-footer dark">', '<footer class="site-footer tn-foot">'),
+]
+HARMONIZE_JS = r"""<script>(function(){
+var hd=document.querySelector('.site-header');if(hd)new MutationObserver(function(){if(hd.classList.contains('on-dark'))hd.classList.remove('on-dark')}).observe(hd,{attributes:true,attributeFilter:['class']});
+var q=document.querySelector('#versprechen .tagline');if(!q)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){q.style.setProperty('--q','100%');return}
+var t=0;function f(){t=0;var r=q.getBoundingClientRect(),h=innerHeight,p=(h*.85-r.top)/(h*.55);p=Math.max(0,Math.min(1,p));q.style.setProperty('--q',(p*100).toFixed(1)+'%')}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();})();</script>"""
+
+def harmonize(h):
+    for old, new in HARMONIZE:
+        assert h.count(old) == 1, old[:60]
+        h = h.replace(old, new)
+    h = h.replace(' style="color:rgba(250,250,247,.6)"', ' class="muted"')
+    return h.replace('</body>', HARMONIZE_JS + '\n</body>', 1)
+
 def build_hero_neu():
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'
     rest = index_main[index_main.index('</section>') + len('</section>'):]   # alles nach dem alten Hero
@@ -105,6 +134,7 @@ def build_hero_neu():
     h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
     h = h.replace('Wo aus vier Wänden Zuhause wird.', 'Mehr als vier Wände.')
     h = h.replace('</body>', LOGO_JS + '\n</body>', 1)
+    h = harmonize(h)
     open(f, 'w', encoding='utf-8').write(h)
 
 # Neue Texte für die Vorschau (Ton: modern, direkt, Sie-Form). Nur hier, die echte Startseite bleibt unverändert.
