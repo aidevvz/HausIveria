@@ -15,9 +15,9 @@ HERO_NEU = '''<section class="hn" id="hn" aria-labelledby="hn-h">
       <p class="hn-trust">Kostenlos und unverbindlich. Persönlich geprüft.</p>
     </div>
     <picture class="hn-house" id="hnHouse"><source media="(max-width:700px)" srcset="Images/neubau-haus-m.webp"><img src="Images/neubau-haus.webp" alt="Moderner Wohnneubau in der Abenddämmerung"></picture>
+    <div class="hn-fill" id="hnFill" aria-hidden="true"></div>
     <div class="hn-name" id="hnName" aria-hidden="true">
       <svg viewBox="0 0 1000 300"><defs><pattern id="hnPat" patternUnits="userSpaceOnUse" x="0" y="0" width="1000" height="2000"><image id="hnPatImg" href="Images/neubau-haus.webp" x="-60" y="-40" width="1120" height="791" preserveAspectRatio="xMidYMid meet"/></pattern></defs>
-        <path class="f" fill="url(#hnPat)" d="M86.1162109375 55.83984375V245.0H51.8388671875V55.83984375Z M172.9287109375 55.83984375 222.0595703125 204.62890625H224.0908203125L273.2216796875 55.83984375H310.7998046875L244.1494140625 245.0H202.0009765625L135.2236328125 55.83984375Z M359.9072265625 245.0V55.83984375H483.0517578125V84.53125H394.1845703125V135.3125H476.4501953125V163.623046875H394.1845703125V216.30859375H483.5595703125V245.0Z M542.0615234375 245.0V55.83984375H613.0283203125Q634.8642578125 55.83984375 649.654296875 63.45703125Q664.4443359375 71.07421875 672.0615234375 84.7216796875Q679.6787109375 98.369140625 679.6787109375 116.396484375Q679.6787109375 134.55078125 671.998046875 147.880859375Q664.3173828125 161.2109375 649.3369140625 168.447265625Q634.3564453125 175.68359375 612.5205078125 175.68359375H562.1201171875V147.373046875H607.8232421875Q620.6455078125 147.373046875 628.833984375 143.818359375Q637.0224609375 140.263671875 640.89453125 133.3447265625Q644.7666015625 126.42578125 644.7666015625 116.396484375Q644.7666015625 106.3671875 640.8310546875 99.1943359375Q636.8955078125 92.021484375 628.7705078125 88.2763671875Q620.6455078125 84.53125 607.6962890625 84.53125H576.3388671875V245.0ZM648.3212890625 245.0 602.4912109375 159.1796875H639.8154296875L686.6611328125 245.0Z M769.7919921875 55.83984375V245.0H735.5146484375V55.83984375Z M855.5888671875 245.0H818.8994140625L885.6767578125 55.83984375H927.8251953125L994.4755859375 245.0H957.9130859375L907.3857421875 94.6875H905.8623046875ZM856.8583984375 170.859375H956.5166015625V198.28125H856.8583984375Z"/>
         <g class="o"><path pathLength="1" d="M86.1162109375 55.83984375V245.0H51.8388671875V55.83984375Z"/><path pathLength="1" d="M172.9287109375 55.83984375 222.0595703125 204.62890625H224.0908203125L273.2216796875 55.83984375H310.7998046875L244.1494140625 245.0H202.0009765625L135.2236328125 55.83984375Z"/><path pathLength="1" d="M359.9072265625 245.0V55.83984375H483.0517578125V84.53125H394.1845703125V135.3125H476.4501953125V163.623046875H394.1845703125V216.30859375H483.5595703125V245.0Z"/><path pathLength="1" d="M542.0615234375 245.0V55.83984375H613.0283203125Q634.8642578125 55.83984375 649.654296875 63.45703125Q664.4443359375 71.07421875 672.0615234375 84.7216796875Q679.6787109375 98.369140625 679.6787109375 116.396484375Q679.6787109375 134.55078125 671.998046875 147.880859375Q664.3173828125 161.2109375 649.3369140625 168.447265625Q634.3564453125 175.68359375 612.5205078125 175.68359375H562.1201171875V147.373046875H607.8232421875Q620.6455078125 147.373046875 628.833984375 143.818359375Q637.0224609375 140.263671875 640.89453125 133.3447265625Q644.7666015625 126.42578125 644.7666015625 116.396484375Q644.7666015625 106.3671875 640.8310546875 99.1943359375Q636.8955078125 92.021484375 628.7705078125 88.2763671875Q620.6455078125 84.53125 607.6962890625 84.53125H576.3388671875V245.0ZM648.3212890625 245.0 602.4912109375 159.1796875H639.8154296875L686.6611328125 245.0Z"/><path pathLength="1" d="M769.7919921875 55.83984375V245.0H735.5146484375V55.83984375Z"/><path pathLength="1" d="M855.5888671875 245.0H818.8994140625L885.6767578125 55.83984375H927.8251953125L994.4755859375 245.0H957.9130859375L907.3857421875 94.6875H905.8623046875ZM856.8583984375 170.859375H956.5166015625V198.28125H856.8583984375Z"/></g>
       </svg>
       <p class="hn-name-sub">Immobilien</p>
@@ -44,29 +44,40 @@ HERO_NEU_JS = '''<script>
   });
   if(reduce) return;
   var house=document.getElementById('hnHouse'), copy=document.getElementById('hnCopy'), sky=hn.querySelector('.hn-sky img'), ticking=false;
-  var name=document.getElementById('hnName'), outl=name.querySelector('.o'), letters=[].slice.call(outl.querySelectorAll('path')), fill=name.querySelector('.f'), nsub=name.querySelector('.hn-name-sub'), clouds=hn.querySelector('.hn-clouds'), patImg=document.getElementById('hnPatImg'), fade=hn.querySelector('.hn-fade');
+  var name=document.getElementById('hnName'), nsvg=name.querySelector('svg'), outl=name.querySelector('.o'), letters=[].slice.call(outl.querySelectorAll('path')), nsub=name.querySelector('.hn-name-sub'), clouds=hn.querySelector('.hn-clouds'), fade=hn.querySelector('.hn-fade'), stage=hn.querySelector('.hn-stage');
+  // Füllung = dasselbe Haus, durch die Buchstaben ausgeschnitten, damit innen und außen exakt synchron laufen
+  var fillL=document.getElementById('hnFill'), twin=house.cloneNode(true); twin.removeAttribute('id'); twin.querySelector('img').alt=''; fillL.appendChild(twin);
+  var svgMask='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300">'+letters.map(function(l){return '<path d="'+l.getAttribute('d')+'"/>';}).join('')+'</svg>';
+  var maskUrl='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgMask)+'")';
+  fillL.style.webkitMaskImage=maskUrl; fillL.style.maskImage=maskUrl;
   function seg(p,a,b){ return Math.min(1,Math.max(0,(p-a)/(b-a))); }
   function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
   function upd(){
     ticking=false;
-    var r=hn.getBoundingClientRect(), span=hn.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/Math.max(span,1)));
-    // Ablauf wie bei FIND: Gebäude steigt aus den Wolken, Name wird Strich für Strich gezeichnet,
-    // Gebäude verblasst und füllt den Namen, kurze Pause, dann steigen die Wolken und alles wird weiß.
-    var out=seg(p,0,.05), rise=ease(seg(p,0,.5)), draw=seg(p,.055,.65), swap=ease(seg(p,.66,.78)), cloud=ease(seg(p,.82,1));
-    house.style.transform='translate3d(-50%,'+(-rise*34)+'vh,0) scale('+(1+rise*.05)+')';
+    var r=hn.getBoundingClientRect(), span=hn.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/Math.max(span,1))), H=stage.clientHeight;
+    var out=seg(p,0,.05), draw=seg(p,.055,.65), swap=ease(seg(p,.66,.78)), cloud=ease(seg(p,.84,1));
+    // Haus steigt aus den Wolken und steigt danach langsam weiter (innen in den Buchstaben sichtbar)
+    var up=ease(seg(p,0,.5))*34 + seg(p,.5,1)*34;
+    var tf='translate3d(-50%,'+(-up)+'vh,0) scale('+(1+Math.min(up,34)/34*.05)+')';
+    house.style.transform=tf; twin.style.transform=tf;
     house.style.opacity=String(1-swap);
-    copy.style.transform='translate3d(0,'+(-out*6)+'vh,0)';
-    copy.style.opacity=String(1-out);
-    copy.style.visibility=out>=1?'hidden':'visible';
+    copy.style.transform='translate3d(0,'+(-out*6)+'vh,0)'; copy.style.opacity=String(1-out); copy.style.visibility=out>=1?'hidden':'visible';
     sky.style.transform='translate3d(0,'+(p*6)+'vh,0) scale(1.06)';
     name.style.opacity=String(draw>0?1:0);
     letters.forEach(function(l,i){ var t=seg(draw,i*.09,i*.09+.55); l.style.strokeDashoffset=String(1-ease(t)); });
     outl.style.opacity=String(1-swap*.85);
-    fill.style.opacity=String(swap);
-    if(patImg) patImg.setAttribute('y', String(-40 - seg(p,.6,1)*380));
     nsub.style.opacity=String(swap); nsub.style.transform='translate3d(0,'+((1-swap)*20)+'px,0)';
     name.style.transform='translate3d(-50%,'+(-cloud*8)+'vh,0)';
-    clouds.style.transform='translate3d(0,'+(-cloud*72)+'vh,0) scale('+(1+cloud*.25)+')';
+    var b=nsvg.getBoundingClientRect(), so=stage.getBoundingClientRect();
+    fillL.style.opacity=String(swap);
+    var mp=(b.left-so.left)+'px '+(b.top-so.top)+'px', ms=b.width+'px '+b.height+'px';
+    fillL.style.webkitMaskPosition=mp; fillL.style.maskPosition=mp; fillL.style.webkitMaskSize=ms; fillL.style.maskSize=ms;
+    // Wolkenbank: dichter Teil liegt immer über dem Fuß des Hauses, egal wie groß der Bildschirm ist
+    var hr=house.getBoundingClientRect(), bankH=clouds.offsetHeight;
+    var foot=hr.top-so.top+hr.height*.8, y=Math.min(H-bankH*.62, foot-bankH*.5);
+    if(swap>=1) y=H-bankH*.62; else y=y*(1-swap)+(H-bankH*.62)*swap;
+    y=Math.max(y,H*.45) - cloud*H*.95;
+    clouds.style.transform='translate3d(0,'+y+'px,0) scale('+(1+cloud*.2)+')';
     fade.style.opacity=String(seg(p,.93,1));
   }
   addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
