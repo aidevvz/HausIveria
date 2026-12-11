@@ -386,3 +386,6 @@ html.tn .tn-foot .wordmark{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgb
 .hn-fade{display:none}
 html.tn #walls{padding-top:clamp(2rem,5vw,4rem)}
 .hn-clouds{left:-6%;right:-14%}
+/* iOS: Bühne füllt auch bei eingeklappter Adressleiste den ganzen Bildschirm, kein Hintergrund schaut durch */
+.hn{background:#fff}
+.hn-stage{height:100vh;height:100lvh;background:#9DB8CF}
