@@ -334,3 +334,19 @@ html.tn .wv-fig[data-k=arch] .wv-media [data-k=arch],html.tn .wv-fig[data-k=w1] 
 html.tn .wv-cap{padding-left:0}
 @media (max-width:900px){html.tn .wv-media{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){html.tn .wv-media img{transition:opacity 300ms ease;transform:none}}
+
+/* Ablauf: links Überschrift + Button, rechts drei Zeilen mit Ziffer neben dem Text */
+html.tn #ablauf .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head steps" "cta steps";column-gap:clamp(40px,7vw,120px);align-items:start}
+html.tn #ablauf .head-split{grid-area:head;display:block;margin:0;position:sticky;top:120px}
+html.tn #ablauf .head-split h2{margin-bottom:1.2rem}
+html.tn #ablauf .head-split > p{max-width:32ch;margin:0;color:var(--ink-mute)}
+html.tn #ablauf .ablauf-cta{grid-area:cta;margin-top:2rem;align-self:start}
+html.tn #ablauf .steps{grid-area:steps;display:block;margin:0;padding:0}
+html.tn #ablauf .steps li{display:grid;grid-template-columns:clamp(84px,9vw,130px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px);padding:2.2rem 0;border-top:1px solid rgba(20,20,20,.14)}
+html.tn #ablauf .steps li:last-child{border-bottom:1px solid rgba(20,20,20,.14)}
+html.tn #ablauf .steps .sn{grid-row:1 / span 2;margin:0;align-self:start}
+html.tn #ablauf .steps .sn::after{font-size:clamp(4rem,6.5vw,6rem);line-height:.8;text-align:left}
+html.tn #ablauf .steps h3{grid-column:2;margin:.2rem 0 .5rem}
+html.tn #ablauf .steps p{grid-column:2;margin:0;max-width:44ch}
+@media (max-width:900px){html.tn #ablauf .wrap{grid-template-columns:1fr;grid-template-areas:"head" "steps" "cta"}html.tn #ablauf .head-split{position:static;margin-bottom:1.5rem}}
+html.tn #ablauf .steps li{padding-left:0;padding-right:0;text-align:left}html.tn #ablauf .steps .sn{justify-self:start;text-align:left}
