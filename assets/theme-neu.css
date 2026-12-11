@@ -359,3 +359,14 @@ html.tn .tn-foot .wordmark{background:none;border-radius:0;padding:clamp(1rem,2v
 html.tn .tn-foot .wordmark span{-webkit-text-stroke:clamp(1px,.12vw,1.8px) #141414}
 html.tn .tn-foot .wordmark span{-webkit-text-stroke-color:rgba(20,20,20,.22)}
 html.tn .tn-foot .wordmark{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%)}html.tn .tn-foot .wordmark span{-webkit-text-stroke-color:rgba(20,20,20,.3)}
+
+/* Hero-Zeitachse wie FIND: langer Scrollweg, Wolkenbank deckt den Gebäudefuß */
+.hn{height:520vh;height:520svh}
+@media (max-width:700px){.hn{height:420svh}}
+.hn-clouds{position:absolute;left:-4%;right:-4%;bottom:-3vh;height:52vh;z-index:6;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+.hn-clouds img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hn-name .o path{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
+.hn-name .f{opacity:0}
+.hn-mist{display:none}
+@media (prefers-reduced-motion:reduce){.hn{height:auto}.hn-name .o{display:none}.hn-clouds{position:absolute}}
+.hn-clouds::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:160vh;background:#fff}
