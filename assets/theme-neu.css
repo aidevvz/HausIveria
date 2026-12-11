@@ -326,3 +326,11 @@ html.tn .wv-cap{text-align:left;padding-left:20px}
 html.tn .wv-d{font:600 clamp(1.4rem,2vw,1.85rem)/1.2 var(--body);letter-spacing:-.03em;max-width:24ch}
 @media (prefers-reduced-motion:reduce){html.tn .wv-plan .ln{transition:none;stroke-dashoffset:0}}
 html.tn .wv-fig{justify-items:stretch}html.tn .wv-cap{padding-left:3.2%}
+
+/* Über uns: Bild je Wert statt Grundriss */
+html.tn .wv-media{position:relative;width:100%;aspect-ratio:4/5;max-height:640px;border-radius:28px;overflow:hidden;background:var(--paper-warm)}
+html.tn .wv-media img,html.tn .wv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 900ms ease,transform 6s cubic-bezier(.2,.6,.2,1)}
+html.tn .wv-fig[data-k=arch] .wv-media [data-k=arch],html.tn .wv-fig[data-k=w1] .wv-media [data-k=w1],html.tn .wv-fig[data-k=w3] .wv-media [data-k=w3]{opacity:1;transform:scale(1)}
+html.tn .wv-cap{padding-left:0}
+@media (max-width:900px){html.tn .wv-media{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){html.tn .wv-media img{transition:opacity 300ms ease;transform:none}}
