@@ -304,3 +304,25 @@ html.tn .wv-d{font:600 clamp(1.7rem,2.6vw,2.5rem)/1.12 var(--body);letter-spacin
 html.tn .wv-b[aria-pressed=true]::before{background:var(--bronze,#B08D57);height:3px}
 @media (max-width:900px){html.tn .wv-fig{min-height:380px;max-width:none;justify-self:stretch}}
 html.tn .wv-fig::after{background:linear-gradient(180deg,rgba(241,245,248,0) 30%,rgba(241,245,248,.85) 68%,#F1F5F8 100%)}
+
+/* Über uns: Grundriss statt Himmelspanel */
+html.tn .wv-fig{background:none;min-height:0;padding:0;border-radius:0;overflow:visible;display:grid;gap:1.8rem;align-items:start;max-width:640px}
+html.tn .wv-fig::after{display:none}
+html.tn .wv-plan{width:100%;height:auto;overflow:visible}
+html.tn .wv-plan .ln{fill:none;stroke:var(--ink);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1)}
+html.tn .wv-plan .wall{stroke-width:7;stroke-linecap:square}
+html.tn .wv-plan .iw{stroke-width:3.5;stroke-linecap:square;transition-delay:.35s}
+html.tn .wv-plan .win{stroke-width:1.2;transition-delay:.6s}
+html.tn .wv-plan .leaf{stroke-width:2.5;transition-delay:.9s}
+html.tn .wv-plan .leaf.br{stroke:#B08D57}
+html.tn .wv-plan .sw{stroke:#B08D57;stroke-width:1.4;transition-delay:1.1s}
+html.tn .wv-plan.drawn .ln{stroke-dashoffset:0}
+html.tn .wv-plan.drawn .sw{stroke-dasharray:.035 .03;stroke-dashoffset:0}
+html.tn .wv-plan .rm{fill:transparent;cursor:pointer;transition:fill 600ms ease}
+html.tn .wv-fig[data-k=arch] .rm-arch,html.tn .wv-fig[data-k=w1] .rm-w1,html.tn .wv-fig[data-k=w3] .rm-w3{fill:#E3ECF2}
+html.tn .wv-plan .lb{font:600 21px var(--body);letter-spacing:-.02em;fill:rgba(20,20,20,.32);transition:fill 500ms ease;pointer-events:none}
+html.tn .wv-fig[data-k=arch] .lb-arch,html.tn .wv-fig[data-k=w1] .lb-w1,html.tn .wv-fig[data-k=w3] .lb-w3{fill:var(--ink)}
+html.tn .wv-cap{text-align:left;padding-left:20px}
+html.tn .wv-d{font:600 clamp(1.4rem,2vw,1.85rem)/1.2 var(--body);letter-spacing:-.03em;max-width:24ch}
+@media (prefers-reduced-motion:reduce){html.tn .wv-plan .ln{transition:none;stroke-dashoffset:0}}
+html.tn .wv-fig{justify-items:stretch}html.tn .wv-cap{padding-left:3.2%}
