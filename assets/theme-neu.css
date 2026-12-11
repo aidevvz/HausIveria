@@ -271,3 +271,24 @@ html.tn .tn-foot{border-top:0}
 html.tn .svc .card{opacity:1 !important}
 html.tn .skyfig .sf-house,html.tn .card .img .skyfig img.sf-house{left:4%;right:auto;transform:none;transform-origin:50% 100%}
 html.tn #ablauf .steps .sn,html.tn #ablauf .steps .sn::after{text-align:left}
+
+/* ===== Variante „Serif“ (?serif): bisheriges Logo, seine Schrift für die großen Überschriften ===== */
+html.tn .brand .logo-alt{display:none}
+html.tn-serif .brand .logo-mark,html.tn-serif .brand .logo-word{display:none}
+html.tn-serif .brand .logo-alt{display:block;height:30px;width:auto}
+html.tn-serif .site-footer .brand .logo-alt{height:36px}
+html.tn-serif h1,html.tn-serif h2,html.tn-serif h3,html.tn-serif .hn-h,html.tn-serif .h-xl{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+html.tn-serif .hn-h{font-size:clamp(3.4rem,8.4vw,8.2rem);font-weight:500}
+html.tn-serif .h-xl{font-size:clamp(2.8rem,5.6vw,5.4rem)}
+html.tn-serif .svc .card h3{font-size:clamp(2.3rem,4vw,3.8rem)}
+html.tn-serif #ablauf .steps h3,html.tn-serif .props h3,html.tn-serif .faq summary{font-size:1.75rem;font-weight:500}
+html.tn-serif .hn-name text{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:40px}
+html.tn-serif .tn-quote .tagline{font:italic 500 clamp(2.6rem,5.8vw,5.4rem)/1.08 'Cormorant Garamond',Georgia,serif;letter-spacing:-.005em;max-width:20ch}
+html.tn-serif #ablauf .steps .sn::after{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(5rem,9vw,8rem);-webkit-text-stroke:1.1px var(--ink)}
+html.tn-serif .tn-foot .wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.18em}
+html.tn .tn-cta .cta-sky .sf-house{left:auto;right:-4%;bottom:-6%;width:min(900px,56vw)}
+@media (max-width:800px){html.tn .tn-cta .cta-sky .sf-house{width:120vw;right:-30vw}}
+html.tn-serif .hn-h{font-size:clamp(3rem,7vw,7rem);max-width:none;white-space:nowrap}
+@media (max-width:700px){html.tn-serif .hn-h{white-space:normal;font-size:clamp(3rem,13vw,4.4rem)}}
+html.tn-serif .hn-name text{font-weight:600;letter-spacing:30px}
+html.tn-serif #ablauf .steps .sn::after{font-family:var(--body);font-weight:600;font-size:clamp(4.5rem,8vw,7rem);-webkit-text-stroke:1.4px var(--ink)}

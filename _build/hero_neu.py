@@ -129,9 +129,9 @@ def build_hero_neu():
     main = HERO_NEU.replace('</form>', orte + '</form>') + copy_neu(rest) + HERO_NEU_JS
     page("vorschau-start.html", "index", "Vorschau Startseite · Iveria Immobilien", "Vorschau des neuen Startbereichs.", main,
          preload="Images/himmel.webp", noindex=True,
-         extra_head='<script>document.documentElement.classList.add("tn")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
+         extra_head='<script>document.documentElement.classList.add("tn");if(/serif/.test(location.search))document.documentElement.classList.add("tn-serif")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
     f = os.path.join(OUT, 'vorschau-start.html'); h = open(f, encoding='utf-8').read()
-    h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
+    h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + '<img class="logo-alt" src="Images/logo/iveria-logo-ohne-zusatz-dunkel.svg" alt="Iveria" width="396" height="64">' + m.group(2), h, flags=re.S)
     h = h.replace('Wo aus vier Wänden Zuhause wird.', 'Mehr als vier Wände.')
     h = h.replace('</body>', LOGO_JS + '\n</body>', 1)
     h = harmonize(h)
