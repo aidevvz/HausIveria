@@ -399,3 +399,4 @@ html.tn #ablauf .steps .sn{width:36px;height:36px}
 html.tn #ablauf .steps .sn::after{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font:600 15px/1 var(--body);letter-spacing:0;color:var(--ink);-webkit-text-stroke:0;text-align:center}
 html.tn #ablauf .steps h3{margin:.35rem 0 .5rem}
 @media (min-width:901px){html.tn #ablauf .steps{padding-top:2.9rem}}
+html.tn .cursor{background:#7AA6C3;color:#fff;font:600 .82rem/1 var(--body);letter-spacing:0;text-transform:none}
