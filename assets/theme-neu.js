@@ -10,7 +10,7 @@ var NEU={'hero-kaufen':['kaufen-hero','Paar am Fenster einer hellen, leeren Wohn
  'bewertung-vor-ort':['bewertung-vorort','Eigentümer in ihrer hellen Küche'],'leistungen-verkaufen':['verkaufen-foto','Fotograf in einer hellen Wohnung'],
  'qualifikation-ueberuns':['ueberuns-vertrag','Unterschrift unter einem Vertrag am Holztisch']};
 d.querySelectorAll('img').forEach(function(i){var m=(i.getAttribute('src')||'').match(/Images\/([a-z-]+)\.webp$/);var n=m&&NEU[m[1]];
-  if(n){i.src='/Images/neu/'+n[0]+'.webp';i.alt=n[1];var h=/hero/.test(n[0]);var op={'kaufen-hero':'55% 50%','kontakt-hero':'52% 50%','bewertung-hero':'45% 50%','ueberuns-hero':'50% 50%','bautraeger-hero':'45% 50%'}[n[0]];if(op)i.style.objectPosition=op;i.width=h?1456:960;i.height=h?816:1200;}});
+  if(n){i.src='/Images/neu/'+n[0]+'.webp';i.alt=n[1];var h=/hero/.test(n[0]);var op={'kaufen-hero':'55% 50%','kontakt-hero':'52% 50%','bewertung-hero':'45% 50%','ueberuns-hero':'50% 50%','bautraeger-hero':'45% 50%'}[n[0]];if(op)i.style.objectPosition=op;i.width=h?2560:960;i.height=h?1435:1200;}});
 function ready(f){ if(d.readyState!=='loading') f(); else d.addEventListener('DOMContentLoaded',f); }
 function quoteFill(q){ if(!q) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches){q.style.setProperty('--q','100%');return}
   var t=0;function f(){t=0;var r=q.getBoundingClientRect(),h=innerHeight,p=(h*.85-r.top)/(h*.55);p=Math.max(0,Math.min(1,p));q.style.setProperty('--q',(p*100).toFixed(1)+'%')}
