@@ -96,7 +96,7 @@ HERO_NEU_JS = '''<script>
 # Kopf/Fuß: Zeichen als SVG, Schriftzug als echter Text (wird vom Browser scharf gerendert, auch auf Bildschirmen mit niedriger Auflösung)
 LOGO_NEU = ('<svg class="logo-mark" aria-hidden="true" width="24" height="18" viewBox="0 0 24 18">'
             '<path class="lm-a" d="M0.5 18V6.07Q12 -5.07 23.5 6.07V18" fill="none" stroke="currentColor" stroke-width="1"/>'
-            '<path class="lm-b" d="M12 3V18" stroke="#B08D57" stroke-width="2"/></svg>'
+            '<path class="lm-b" d="M12 3V18" stroke="#7AA6C3" stroke-width="2"/></svg>'
             '<span class="logo-word">IVERIA</span>')
 
 # Zeichnet das Zeichen für die tatsächliche Pixeldichte des Bildschirms neu: Position, Strichstärken und alle
