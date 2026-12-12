@@ -3,6 +3,14 @@
 var d=document;
 var LOGO='<svg class="logo-mark" aria-hidden="true" width="24" height="18" viewBox="0 0 24 18"><path class="lm-a" d="M0.5 18V6.07Q12 -5.07 23.5 6.07V18" fill="none" stroke="currentColor" stroke-width="1"/><path class="lm-b" d="M12 3V18" stroke="#B08D57" stroke-width="2"/></svg><span class="logo-word">IVERIA</span>';
 var SKY='<div class="skyfig cta-sky"><img class="sf-sky" src="/Images/himmel.webp" alt="" loading="lazy"><img class="sf-house" src="/Images/neubau-haus.webp" alt="" loading="lazy"><i class="sf-mist" aria-hidden="true"></i></div>';
+/* Neue helle Bilder (nur Vorschau) */
+var NEU={'hero-kaufen':['kaufen-hero','Paar am Fenster einer hellen, leeren Wohnung'],'hero-kontakt':['kontakt-hero','Makler telefoniert am Fenster'],
+ 'hero-bewertung':['bewertung-hero','Grundriss auf dem Tablet in einer hellen Altbauwohnung'],'hero-ueber-uns':['ueberuns-hero','Schreibtisch mit Plänen, Schlüsseln und Kaffee'],
+ 'hero-bautraeger':['bautraeger-hero','Neues Wohnhaus an einem hellen Tag'],'ansatz-bautraeger':['bautraeger-modell','Architekturmodell eines Wohnbaus auf Plänen'],
+ 'bewertung-vor-ort':['bewertung-vorort','Eigentümer in ihrer hellen Küche'],'leistungen-verkaufen':['verkaufen-foto','Fotograf in einer hellen Wohnung'],
+ 'qualifikation-ueberuns':['ueberuns-vertrag','Unterschrift unter einem Vertrag am Holztisch']};
+d.querySelectorAll('img').forEach(function(i){var m=(i.getAttribute('src')||'').match(/Images\/([a-z-]+)\.webp$/);var n=m&&NEU[m[1]];
+  if(n){i.src='/Images/neu/'+n[0]+'.webp';i.alt=n[1];var h=/hero/.test(n[0]);var op={'kaufen-hero':'55% 50%','kontakt-hero':'52% 50%','bewertung-hero':'45% 50%','ueberuns-hero':'50% 50%','bautraeger-hero':'45% 50%'}[n[0]];if(op)i.style.objectPosition=op;i.width=h?1456:960;i.height=h?816:1200;}});
 function ready(f){ if(d.readyState!=='loading') f(); else d.addEventListener('DOMContentLoaded',f); }
 function quoteFill(q){ if(!q) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches){q.style.setProperty('--q','100%');return}
   var t=0;function f(){t=0;var r=q.getBoundingClientRect(),h=innerHeight,p=(h*.85-r.top)/(h*.55);p=Math.max(0,Math.min(1,p));q.style.setProperty('--q',(p*100).toFixed(1)+'%')}

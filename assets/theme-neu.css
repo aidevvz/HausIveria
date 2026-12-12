@@ -468,3 +468,6 @@ html.tn .bw [class*="bw-"] ,html.tn .bw .eyebrow,html.tn .bw-progress,html.tn .b
 html.tn .tn-quote blockquote,html.tn .tn-quote q,html.tn .tn-quote p{font-style:normal}
 html.tn .tn-quote blockquote,html.tn .tn-quote .q{font-family:var(--body);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 @media (max-width:900px){html.tn .phero{min-height:max(600px,86svh)}}
+/* Neue Bilder: Bild füllt nur das sichtbare Fenster statt der ganzen Fläche */
+html.tn .ph-window img{inset:17% auto auto 53%;width:calc(47% - var(--gutr));height:71%}
+@media (max-width:900px){html.tn .ph-window img{inset:13% auto auto var(--gutr);width:calc(100% - 2*var(--gutr));height:35%}}

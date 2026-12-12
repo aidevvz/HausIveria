@@ -130,7 +130,7 @@ HARMONIZE = [
     ('<section class="cta dark pad">', '<section class="cta pad tn-cta">' + SKYFIG.format(cls=' cta-sky', alt='')),
     ('<div class="door"><img width="2560" height="1435" src="Images/hero-kontakt.webp" alt="Eingangsportal mit Bogentür am Abend" loading="lazy"></div>', ''),
     ('<svg class="wv-svg" viewBox="12 24 76 62" aria-hidden="true">\n        <path class="seg w1" d="M 22 80 L 22 50"/><path class="seg w3" d="M 78 80 L 78 50"/><path class="seg arch" d="M 22 50 Q 50 22 78 50"/>\n        <line class="mid" x1="50" y1="38" x2="50" y2="78"/>\n      </svg>',
-     '<div class="wv-media"><img data-k="arch" src="Images/qualifikation-ueberuns.webp" alt="Arbeitsplatz mit Unterlagen zu einer Immobilie" loading="lazy"><img data-k="w1" src="Images/hero-verkaufen.webp" alt="Heller Wohnraum mit Blick über Wien" loading="lazy"><img data-k="w3" src="Images/eigentuemer-index.webp" alt="Helles Wohnzimmer in einer Neubauwohnung" loading="lazy"></div>'),
+     '<div class="wv-media"><img data-k="arch" src="Images/neu/ueberuns-vertrag.webp" alt="Unterschrift unter einem Vertrag am Holztisch" loading="lazy"><img data-k="w1" src="Images/neu/verkaufen-foto.webp" alt="Fotograf in einer hellen Wohnung" loading="lazy"><img data-k="w3" src="Images/neu/bewertung-vorort.webp" alt="Eigentümer in ihrer hellen Küche" loading="lazy"></div>'),
     ('<footer class="site-footer dark">', '<footer class="site-footer tn-foot">'),
 ]
 HARMONIZE_JS = r"""<script>(function(){
@@ -142,11 +142,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){q.style.setProperty('
 var t=0;function f(){t=0;var r=q.getBoundingClientRect(),h=innerHeight,p=(h*.85-r.top)/(h*.55);p=Math.max(0,Math.min(1,p));q.style.setProperty('--q',(p*100).toFixed(1)+'%')}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();})();</script>"""
 
+# Neue helle Bilder (Midjourney) – nur in der Vorschau
+NEU_IMG = {'hero-kaufen': 'kaufen-hero', 'hero-kontakt': 'kontakt-hero', 'hero-bewertung': 'bewertung-hero',
+           'hero-ueber-uns': 'ueberuns-hero', 'hero-bautraeger': 'bautraeger-hero', 'ansatz-bautraeger': 'bautraeger-modell',
+           'bewertung-vor-ort': 'bewertung-vorort', 'leistungen-verkaufen': 'verkaufen-foto', 'qualifikation-ueberuns': 'ueberuns-vertrag'}
+
 def harmonize(h):
     for old, new in HARMONIZE:
         assert h.count(old) == 1, old[:60]
         h = h.replace(old, new)
     h = h.replace(' style="color:rgba(250,250,247,.6)"', ' class="muted"')
+    for a, b in NEU_IMG.items():
+        h = h.replace('src="Images/%s.webp"' % a, 'src="Images/neu/%s.webp"' % b)
     return h.replace('</body>', HARMONIZE_JS + '\n</body>', 1)
 
 def build_hero_neu():
