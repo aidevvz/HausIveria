@@ -389,3 +389,13 @@ html.tn #walls{padding-top:clamp(2rem,5vw,4rem)}
 /* iOS: Bühne füllt auch bei eingeklappter Adressleiste den ganzen Bildschirm, kein Hintergrund schaut durch */
 .hn{background:#fff}
 .hn-stage{height:100vh;height:100lvh;background:#9DB8CF}
+
+/* Ablauf: Zeitleiste mit kleinen Kreisen statt großer Umrissziffern */
+html.tn #ablauf .steps li{position:relative;grid-template-columns:36px minmax(0,1fr);column-gap:clamp(18px,2.4vw,32px);border-top:0;padding:0 0 2.6rem}
+html.tn #ablauf .steps li:last-child{border-bottom:0;padding-bottom:0}
+html.tn #ablauf .steps li::before{content:"";position:absolute;left:17.5px;top:44px;bottom:6px;width:1px;background:rgba(20,20,20,.18)}
+html.tn #ablauf .steps li:last-child::before{display:none}
+html.tn #ablauf .steps .sn{width:36px;height:36px}
+html.tn #ablauf .steps .sn::after{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font:600 15px/1 var(--body);letter-spacing:0;color:var(--ink);-webkit-text-stroke:0;text-align:center}
+html.tn #ablauf .steps h3{margin:.35rem 0 .5rem}
+@media (min-width:901px){html.tn #ablauf .steps{padding-top:2.9rem}}
