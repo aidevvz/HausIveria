@@ -145,7 +145,8 @@ addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:
 # Neue helle Bilder (Midjourney) – nur in der Vorschau
 NEU_IMG = {'hero-kaufen': 'kaufen-hero', 'hero-kontakt': 'kontakt-hero', 'hero-bewertung': 'bewertung-hero',
            'hero-ueber-uns': 'ueberuns-hero', 'hero-bautraeger': 'bautraeger-hero', 'ansatz-bautraeger': 'bautraeger-modell',
-           'bewertung-vor-ort': 'bewertung-vorort', 'leistungen-verkaufen': 'verkaufen-foto', 'qualifikation-ueberuns': 'ueberuns-vertrag'}
+           'bewertung-vor-ort': 'bewertung-vorort', 'leistungen-verkaufen': 'verkaufen-foto', 'qualifikation-ueberuns': 'ueberuns-vertrag',
+           'bewertung-online': 'bewertung-online', 'hero-verkaufen': 'verkaufen-hero'}
 
 def harmonize(h):
     for old, new in HARMONIZE:
