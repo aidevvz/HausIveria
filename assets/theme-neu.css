@@ -413,3 +413,58 @@ html.tn .svc .card .txt > div > *{width:100%}
 html.tn .svc .card .txt .link{order:1;width:auto;margin:1.1rem 0 1.6rem}
 html.tn .svc .card .txt ul{order:2;margin-top:0}
 html.tn .svc .card .num{display:none!important}
+
+/* ===================== Unterseiten im neuen Design ===================== */
+html.tn em{font-style:normal;color:inherit}
+html.tn .arch-line{display:none}
+/* Seitenkopf: Himmel wie im Hero, Bild als Rechteck statt Bogen, Text dunkel */
+html.tn .phero{min-height:max(600px,88svh);background:#cddbe5 url(/Images/himmel.webp) center 25%/cover}
+html.tn .phero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+html.tn .ph-window{clip-path:inset(17% var(--gutr) 12% 53% round 28px) !important;z-index:2}
+html.tn .ph-window::after{display:none}
+html.tn .ph-text,html.tn .phero.inverted .ph-text{color:var(--ink);z-index:3}
+html.tn .ph-text p,html.tn .phero.inverted .ph-text p{color:var(--ink-soft)}
+html.tn .ph-text .eyebrow,html.tn .phero.inverted .eyebrow{color:var(--ink-mute)}
+html.tn .ph-text h1{font-weight:650;letter-spacing:-.045em;line-height:.98;max-width:min(12ch,46vw)}
+@media (max-width:900px){
+  html.tn .phero{min-height:max(640px,100svh);align-items:end}
+  html.tn .ph-window{clip-path:inset(13% var(--gutr) 52% var(--gutr) round 22px) !important}
+  html.tn .ph-text h1,html.tn .ph-text p{max-width:none}
+}
+/* Artikelkopf (Ratgeber, Standorte): heller Himmelston statt Creme */
+html.tn .ehead,html.tn .ehead.warm{background:linear-gradient(180deg,#E3ECF2 0%,#F4F8FA 60%,#fff 100%);border-bottom:0}
+html.tn .ehead h1,html.tn .rt-head h1{font-weight:650;letter-spacing:-.04em;line-height:1.02}
+html.tn .rt-hero img{border-radius:28px;aspect-ratio:16/10}
+html.tn .rt-meta{letter-spacing:0;text-transform:none;font-size:.85rem}
+/* Bilder: Rechtecke mit runden Ecken statt Bögen */
+html.tn .ed-img,html.tn .ed-img.arch,html.tn .door{border-radius:28px}
+html.tn .rt-grid img,html.tn .rt-card img{border-radius:20px}
+/* Ehemals dunkle Abschnitte: helle Himmelsfläche */
+html.tn .tn-light{background:var(--paper-warm);color:var(--ink)}
+html.tn .warm{background:var(--paper-warm)}
+/* Schritte auf Unterseiten: Ziffern statt römischer Zahlen, Kreise wie auf der Startseite */
+html.tn .steps{counter-reset:s}
+html.tn .steps li{counter-increment:s}
+html.tn section:not(#ablauf) .steps .sn{font-size:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+html.tn section:not(#ablauf) .steps .sn::after{content:counter(s);font:600 15px/1 var(--body)}
+html.tn .steps h3{font-weight:600;letter-spacing:-.02em}
+/* Zahlen, Listen, Orte in der neuen Schrift */
+html.tn .stat b{font-weight:600;letter-spacing:-.05em}
+html.tn .stat span{letter-spacing:0;text-transform:none;font-size:.95rem;color:var(--ink-mute)}
+html.tn .blist strong{font:600 1.15rem/1.3 var(--body);letter-spacing:-.02em}
+html.tn .st-orte .st-o{font:600 clamp(1.4rem,2.2vw,1.9rem)/1.15 var(--body);letter-spacing:-.03em}
+html.tn .st-entwurf{letter-spacing:0;text-transform:none;font-size:.8rem;border-radius:99px}
+html.tn .prose h2,html.tn .prose h3{font-weight:650;letter-spacing:-.03em}
+/* Abschluss auf Unterseiten (zentriert): Haus steigt mittig aus dem Nebel */
+html.tn .tn-cta > .wrap-narrow{position:relative;z-index:2}
+html.tn .tn-cta.center .cta-sky .sf-house{left:50%;right:auto;transform:translateX(-50%);width:min(820px,78vw);bottom:-8%}
+html.tn .tn-cta.center{padding-bottom:clamp(16rem,34vw,24rem)}
+html.tn .tn-cta .lead{margin-inline:auto}
+html.tn .tn-cta.center{padding-bottom:clamp(20rem,40vw,30rem)}
+html.tn .tn-cta.center .cta-sky .sf-house{width:min(700px,70vw);bottom:-16%}
+@media (max-width:700px){html.tn .tn-cta.center{padding-bottom:78vw}html.tn .tn-cta.center .cta-sky .sf-house{width:120vw;bottom:-6%}}
+html.tn #ablauf .head-split{position:static}
+html.tn .bw [class*="bw-"] ,html.tn .bw .eyebrow,html.tn .bw-progress,html.tn .bw-back{letter-spacing:0 !important;text-transform:none !important}
+html.tn .tn-quote blockquote,html.tn .tn-quote q,html.tn .tn-quote p{font-style:normal}
+html.tn .tn-quote blockquote,html.tn .tn-quote .q{font-family:var(--body);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+@media (max-width:900px){html.tn .phero{min-height:max(600px,86svh)}}
