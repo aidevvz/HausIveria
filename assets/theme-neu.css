@@ -407,3 +407,9 @@ html.tn .wa{box-shadow:0 0 0 1px rgba(122,166,195,.55)}
 html.tn .cookie{box-shadow:0 0 0 1px rgba(122,166,195,.55),0 24px 60px -20px rgba(22,21,19,.5)}
 html.tn .launch-card{box-shadow:0 0 0 1px rgba(122,166,195,.5),0 40px 80px -30px rgba(22,21,19,.5)}
 html.tn .brand .logo-mark .lm-b{stroke:#B08D57}
+/* Leistungskarten: „Mehr erfahren“ direkt nach dem Text, vor der Liste (wird beim Stapeln nicht verdeckt) */
+html.tn .svc .card .txt > div{display:flex;flex-direction:column;align-items:flex-start}
+html.tn .svc .card .txt > div > *{width:100%}
+html.tn .svc .card .txt .link{order:1;width:auto;margin:1.1rem 0 1.6rem}
+html.tn .svc .card .txt ul{order:2;margin-top:0}
+html.tn .svc .card .num{display:none!important}
