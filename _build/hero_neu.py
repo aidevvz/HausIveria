@@ -61,19 +61,19 @@ HERO_NEU_JS = '''<script>
     var tf='translate3d(-50%,'+(-up)+'%,0) scale('+sc+')';
     house.style.transform=tf; twin.style.transform=tf;
     sky.style.transform='translate3d(0,'+(p*8)+'vh,0) scale(1.06)';
-    // Überschrift: verblasst in den ersten 20 %, rutscht über die ganze Zeit leicht weg
-    var out=po(seg(p,0,.2));
+    // Überschrift: verblasst in den ersten 15 %, rutscht über die ganze Zeit leicht weg
+    var out=po(seg(p,0,.15));
     copy.style.opacity=String(1-out); copy.style.visibility=out>=1?'hidden':'visible';
     copy.style.transform='translate3d(0,'+(g*20)+'%,0) scale('+(1-g*.1)+')';
-    // Name: zeichnet sich von 10 bis 40 %, Buchstabe für Buchstabe leicht versetzt
-    var draw=seg(p,.1,.42);
-    name.style.opacity=String(p>=.1?1:0);
+    // Name: zeichnet sich von 7 bis 49 % (bekommt den größten Teil der Strecke), Buchstabe für Buchstabe leicht versetzt
+    var draw=seg(p,.07,.49);
+    name.style.opacity=String(p>=.07?1:0);
     letters.forEach(function(l,i){ var t=seg(draw,i*.08,i*.08+.6); l.style.strokeDashoffset=String(1-po(t)); });
-    outl.style.opacity=String(1-po(seg(p,.3,.48)));
-    // Füllung: das Haus erscheint in den Buchstaben (30 bis 40 %), außen verschwindet es
-    var fillA=po(seg(p,.3,.4));
+    outl.style.opacity=String(1-po(seg(p,.33,.55)));
+    // Füllung: das Haus erscheint in den Buchstaben (33 bis 46 %), außen verschwindet es
+    var fillA=po(seg(p,.33,.46));
     fillL.style.opacity=String(fillA); house.style.opacity=String(1-fillA);
-    nsub.style.opacity=String(po(seg(p,.34,.46))); nsub.style.transform='translate3d(0,'+((1-po(seg(p,.34,.46)))*20)+'px,0)';
+    nsub.style.opacity=String(po(seg(p,.4,.54))); nsub.style.transform='translate3d(0,'+((1-po(seg(p,.4,.54)))*20)+'px,0)';
     var b=nsvg.getBoundingClientRect(), so=stage.getBoundingClientRect();
     var mp=(b.left-so.left)+'px '+(b.top-so.top)+'px', ms=b.width+'px '+b.height+'px';
     fillL.style.webkitMaskPosition=mp; fillL.style.maskPosition=mp; fillL.style.webkitMaskSize=ms; fillL.style.maskSize=ms;
