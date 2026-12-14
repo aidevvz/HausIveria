@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess, datetime, hashlib, html as _html
 from PIL import Image as _Img
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
-V = "20261213b"
+V = "20261214a"
 SITE = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 DOMAIN = SITE['domain'].rstrip('/')
 def cfg(k): return SITE.get(k)
@@ -259,16 +259,11 @@ def page(fname, pid, title, desc, main, preload=None, extra_before_header="", wa
     if fname == '404.html' or '/' in fname:
         # Seiten außerhalb des Hauptordners: alle lokalen Pfade absolut machen
         html = re.sub(r'(href|src)="(?!/|https?:|mailto:|tel:|#|data:)([^"]+)"', r'\1="/\2"', html)
-    if fname != 'vorschau-start.html':
-        # Vorschau des neuen Designs: nur aktiv, wenn der Besucher sie bewusst eingeschaltet hat (?neu=1 bzw. gespeichert).
-        # Normale Besucher sehen die Seite unverändert; SEO-Elemente bleiben gleich.
-        redirect = "location.replace('/vorschau-start.html'+location.hash);return;" if fname == 'index.html' else ''
-        switch = ('<script>(function(){try{var d=document.documentElement,s=location.search,k="iveria-neu";'
-                  'if(/[?&]neu=1/.test(s))localStorage.setItem(k,"1");if(/[?&]neu=0/.test(s))localStorage.removeItem(k);'
-                  'if(localStorage.getItem(k)!=="1")return;' + redirect +
-                  'd.classList.add("tn");document.write(\'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">'
-                  '<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '"><script defer src="/assets/theme-neu.js?v=' + V + '"><\\/script>\')}catch(e){}})()</script>\n')
-        html = html.replace('</head>', switch + '</head>', 1)
+    # Neues Design (seit Dezember 2026 Standard): Klasse, Schrift, Stil und Skript fix im Kopf
+    html = html.replace('<html ', '<html class="tn" ', 1)
+    html = html.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n'
+                        '<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">\n<script defer src="/assets/theme-neu.js?v=' + V + '"></script>\n</head>', 1)
+    if fname != 'index.html': html = neu_static(html, lang)   # Startseite: erst nach harmonize() in build_hero_neu
     html = img_dims(html)
     if not noindex: PAGES.append((fname, url, hashlib.sha1(main.encode()).hexdigest()))
     if os.environ.get('NETLIFY'): html = html.replace('</html>', f'<!-- build {os.environ.get("COMMIT_REF", "")[:7]} -->\n</html>', 1)

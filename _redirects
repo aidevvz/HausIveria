@@ -1,3 +1,5 @@
+# Alte Vorschau-Adresse der neuen Startseite
+/vorschau-start.html  /  301
 # Generator, Daten und Artikel-Quellen nicht öffentlich ausliefern
 /_build/*  /404.html  404!
 /content/*  /404.html  404!

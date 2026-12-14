@@ -1,5 +1,5 @@
 # Vorschau: neuer Start-Hero im Neubau-Stil (Ebenen: Himmel, Text, Gebäude, Dunst).
-# Route /vorschau-start.html, noindex, nicht in der Sitemap. Die echte Startseite bleibt unverändert.
+# Startseite im neuen Design (seit Dezember 2026 live).
 
 HERO_NEU = '''<section class="hn" id="hn" aria-labelledby="hn-h">
   <div class="hn-stage">
@@ -157,18 +157,62 @@ def harmonize(h):
         h = h.replace('src="Images/%s.webp"' % a, 'src="Images/neu/%s.webp"' % b)
     return h.replace('</body>', HARMONIZE_JS + '\n</body>', 1)
 
+
+# Neue Bilder fest im HTML (statt erst per Skript): Datei, Alt-Text je Sprache, Bildausschnitt
+NEU_ALT = {
+ 'kaufen-hero': ('Paar am Fenster einer hellen, leeren Wohnung', 'Couple at the window of a bright, empty flat', 'Пара у окна светлой пустой квартиры', '55% 50%'),
+ 'kontakt-hero': ('Makler telefoniert am Fenster', 'Agent on the phone by the window', 'Маклер говорит по телефону у окна', '52% 50%'),
+ 'bewertung-hero': ('Grundriss auf dem Tablet in einer hellen Altbauwohnung', 'Floor plan on a tablet in a bright period flat', 'Планировка на планшете в светлой квартире', '45% 50%'),
+ 'ueberuns-hero': ('Schreibtisch mit Plänen, Schlüsseln und Kaffee', 'Desk with plans, keys and coffee', 'Стол с планами, ключами и кофе', '50% 50%'),
+ 'bautraeger-hero': ('Neues Wohnhaus an einem hellen Tag', 'New residential building on a bright day', 'Новый жилой дом в солнечный день', '45% 50%'),
+ 'verkaufen-hero': ('Helles Wohnzimmer mit Blick über Wien', 'Bright living room overlooking Vienna', 'Светлая гостиная с видом на Вену', '50% 50%'),
+ 'bautraeger-modell': ('Architekturmodell eines Wohnbaus auf Plänen', 'Architectural model of a residential building on plans', 'Архитектурный макет жилого дома на чертежах', ''),
+ 'bewertung-vorort': ('Eigentümer in ihrer hellen Küche', 'Owners in their bright kitchen', 'Владельцы на своей светлой кухне', ''),
+ 'verkaufen-foto': ('Fotograf in einer hellen Wohnung', 'Photographer in a bright flat', 'Фотограф в светлой квартире', ''),
+ 'ueberuns-vertrag': ('Unterschrift unter einem Vertrag am Holztisch', 'Signing a contract at a wooden table', 'Подписание договора за деревянным столом', ''),
+ 'bewertung-online': ('Frau am Laptop am Küchentisch', 'Woman at a laptop at the kitchen table', 'Женщина с ноутбуком за кухонным столом', ''),
+}
+
+def neu_static(h, lang='de'):
+    li = {'de': 0, 'en': 1, 'ru': 2}.get(lang, 0)
+    def img(m):
+        tag = m.group(0)
+        k = re.search(r'src="(/?)Images/([a-z-]+)\.webp"', tag)
+        if not k or k.group(2) not in NEU_IMG: return tag
+        n = NEU_IMG[k.group(2)]; a = NEU_ALT[n]
+        tag = tag.replace(k.group(0), 'src="%sImages/neu/%s.webp"' % (k.group(1), n))
+        tag = re.sub(r' alt="[^"]*"', ' alt="%s"' % a[li], tag)
+        tag = re.sub(r' (width|height)="\d+"', '', tag)
+        if a[3]: tag = tag.replace('<img ', '<img style="object-position:%s" ' % a[3], 1)
+        return tag
+    h = re.sub(r'<img [^>]*>', img, h)
+    for o, n in NEU_IMG.items():   # Preload des Seitenbilds mitziehen
+        h = re.sub(r'(<link rel="preload" as="image" href="/?)Images/%s\.webp"' % o, r'\1Images/neu/%s.webp"' % n, h)
+    h = re.sub(r'(<a [^>]*class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + m.group(2), h, flags=re.S)
+    if lang == 'de':
+        i = h.index('<body')
+        h = h[:i] + h[i:].replace('<em>Wo aus vier Wänden Zuhause wird.</em>', '<em>Mehr als vier Wände.</em>')
+    return h
+
 def build_hero_neu():
+    """Startseite im neuen Design. Kopf (Titel, Beschreibung, Canonical, Schema, H1) bleibt wie bei der bisherigen Startseite."""
+    global FAQ_CURRENT
     orte = '<datalist id="hn-orte">' + ''.join(f'<option value="{o}">' for o in BW_ORTE) + '</datalist>'
     rest = index_main[index_main.index('</section>') + len('</section>'):]   # alles nach dem alten Hero
-    main = HERO_NEU.replace('</form>', orte + '</form>') + copy_neu(rest) + HERO_NEU_JS
-    page("vorschau-start.html", "index", "Vorschau Startseite · Iveria Immobilien", "Vorschau des neuen Startbereichs.", main,
-         preload="Images/himmel.webp", noindex=True,
-         extra_head='<script>document.documentElement.classList.add("tn");try{localStorage.setItem("iveria-neu","1")}catch(e){}if(/serif/.test(location.search))document.documentElement.classList.add("tn-serif")</script>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="/assets/theme-neu.css?v=' + V + '">')
-    f = os.path.join(OUT, 'vorschau-start.html'); h = open(f, encoding='utf-8').read()
-    h = re.sub(r'(<a href="[^"]*index\.html" class="brand"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_NEU + '<img class="logo-alt" src="Images/logo/iveria-logo-ohne-zusatz-dunkel.svg" alt="Iveria" width="396" height="64">' + m.group(2), h, flags=re.S)
-    h = h.replace('Wo aus vier Wänden Zuhause wird.', 'Mehr als vier Wände.')
+    hero = HERO_NEU.replace('</form>', orte + '</form>')
+    # Sichtbarer Slogan ist kein H1; die H1 der Startseite bleibt unverändert (nur für Suchmaschinen/Screenreader)
+    hero = re.sub(r'<h1 id="hn-h" class="hn-h">(.*?)</h1>', r'<h1 class="sr">Wo aus vier Wänden Zuhause wird.</h1><p id="hn-h" class="hn-h">\1</p>', hero, flags=re.S)
+    main = hero + copy_neu(rest) + HERO_NEU_JS
+    # FAQ-Schema aus den sichtbaren (neuen) Antworten
+    FAQ_CURRENT[:] = [(re.sub(r'<[^>]+>', '', q), a) for q, a in re.findall(r'<summary><span class="n">\d+</span><span>(.*?)</span>.*?<div class="ans"><p>(.*?)</p>', main, flags=re.S)]
+    PAGES[:] = [x for x in PAGES if x[0] != 'index.html']
+    page("index.html", "index", "Iveria Immobilien · Immobilienmakler in Wien",
+         "Iveria Immobilien — persönliche Immobilienvermittlung und Projektvermarktung in Wien und Niederösterreich. Wo aus vier Wänden Zuhause wird.",
+         main, preload="Images/himmel.webp", wa_wait=True,
+         schema=[{"@context":"https://schema.org","@type":"WebSite","@id":f"{DOMAIN}/#website","url":DOMAIN+"/","name":cfg('markenname'),"inLanguage":"de-AT","publisher":{"@id":ORG_ID}}])
+    f = os.path.join(OUT, 'index.html'); h = open(f, encoding='utf-8').read()
     h = h.replace('</body>', LOGO_JS + '\n</body>', 1)
-    h = harmonize(h)
+    h = neu_static(harmonize(h))
     open(f, 'w', encoding='utf-8').write(h)
 
 # Neue Texte für die Vorschau (Ton: modern, direkt, Sie-Form). Nur hier, die echte Startseite bleibt unverändert.

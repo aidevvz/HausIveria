@@ -471,3 +471,4 @@ html.tn .tn-quote blockquote,html.tn .tn-quote .q{font-family:var(--body);font-w
 /* Neue Bilder: Bild füllt nur das sichtbare Fenster statt der ganzen Fläche */
 html.tn .ph-window img{inset:17% auto auto 53%;width:calc(47% - var(--gutr));height:71%}
 @media (max-width:900px){html.tn .ph-window img{inset:13% auto auto var(--gutr);width:calc(100% - 2*var(--gutr));height:35%}}
+html.tn p.hn-h{font-weight:650;letter-spacing:-.035em}
