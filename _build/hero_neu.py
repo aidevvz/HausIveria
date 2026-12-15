@@ -130,7 +130,7 @@ HARMONIZE = [
     ('<section class="cta dark pad">', '<section class="cta pad tn-cta">' + SKYFIG.format(cls=' cta-sky', alt='')),
     ('<div class="door"><img width="2560" height="1435" src="Images/hero-kontakt.webp" alt="Eingangsportal mit Bogentür am Abend" loading="lazy"></div>', ''),
     ('<svg class="wv-svg" viewBox="12 24 76 62" aria-hidden="true">\n        <path class="seg w1" d="M 22 80 L 22 50"/><path class="seg w3" d="M 78 80 L 78 50"/><path class="seg arch" d="M 22 50 Q 50 22 78 50"/>\n        <line class="mid" x1="50" y1="38" x2="50" y2="78"/>\n      </svg>',
-     '<div class="wv-media"><img data-k="arch" src="Images/neu/ueberuns-vertrag.webp" alt="Unterschrift unter einem Vertrag am Holztisch" loading="lazy"><img data-k="w1" src="Images/neu/verkaufen-foto.webp" alt="Fotograf in einer hellen Wohnung" loading="lazy"><img data-k="w3" src="Images/neu/bewertung-vorort.webp" alt="Eigentümer in ihrer hellen Küche" loading="lazy"></div>'),
+     '<div class="wv-media"><img data-k="arch" src="Images/neu/ueberuns-vertrag-2.webp" alt="Handschlag nach der Vertragsunterzeichnung" loading="lazy"><img data-k="w1" src="Images/neu/verkaufen-foto-2.webp" alt="Fotografin in einer hellen Wohnung" loading="lazy"><img data-k="w3" src="Images/neu/bewertung-vorort-2.webp" alt="Maklerin mit Eigentümern in ihrer hellen Küche" loading="lazy"></div>'),
     ('<footer class="site-footer dark">', '<footer class="site-footer tn-foot">'),
 ]
 HARMONIZE_JS = r"""<script>(function(){
@@ -143,10 +143,10 @@ var t=0;function f(){t=0;var r=q.getBoundingClientRect(),h=innerHeight,p=(h*.85-
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();})();</script>"""
 
 # Neue helle Bilder (Midjourney) – nur in der Vorschau
-NEU_IMG = {'hero-kaufen': 'kaufen-hero', 'hero-kontakt': 'kontakt-hero', 'hero-bewertung': 'bewertung-hero',
-           'hero-ueber-uns': 'ueberuns-hero', 'hero-bautraeger': 'bautraeger-hero', 'ansatz-bautraeger': 'bautraeger-modell',
-           'bewertung-vor-ort': 'bewertung-vorort', 'leistungen-verkaufen': 'verkaufen-foto', 'qualifikation-ueberuns': 'ueberuns-vertrag',
-           'bewertung-online': 'bewertung-online', 'hero-verkaufen': 'verkaufen-hero'}
+NEU_IMG = {'hero-kaufen': 'kaufen-hero-2', 'hero-kontakt': 'kontakt-hero-2', 'hero-bewertung': 'bewertung-hero-2',
+           'hero-ueber-uns': 'ueberuns-hero-2', 'hero-bautraeger': 'bautraeger-hero-2', 'ansatz-bautraeger': 'bautraeger-modell-2',
+           'bewertung-vor-ort': 'bewertung-vorort-2', 'leistungen-verkaufen': 'verkaufen-foto-2', 'qualifikation-ueberuns': 'ueberuns-vertrag-2',
+           'bewertung-online': 'bewertung-online-2', 'hero-verkaufen': 'verkaufen-hero-2'}
 
 def harmonize(h):
     for old, new in HARMONIZE:
@@ -160,17 +160,17 @@ def harmonize(h):
 
 # Neue Bilder fest im HTML (statt erst per Skript): Datei, Alt-Text je Sprache, Bildausschnitt
 NEU_ALT = {
- 'kaufen-hero': ('Paar am Fenster einer hellen, leeren Wohnung', 'Couple at the window of a bright, empty flat', 'Пара у окна светлой пустой квартиры', '55% 50%'),
- 'kontakt-hero': ('Makler telefoniert am Fenster', 'Agent on the phone by the window', 'Маклер говорит по телефону у окна', '52% 50%'),
- 'bewertung-hero': ('Grundriss auf dem Tablet in einer hellen Altbauwohnung', 'Floor plan on a tablet in a bright period flat', 'Планировка на планшете в светлой квартире', '45% 50%'),
- 'ueberuns-hero': ('Schreibtisch mit Plänen, Schlüsseln und Kaffee', 'Desk with plans, keys and coffee', 'Стол с планами, ключами и кофе', '50% 50%'),
- 'bautraeger-hero': ('Neues Wohnhaus an einem hellen Tag', 'New residential building on a bright day', 'Новый жилой дом в солнечный день', '45% 50%'),
- 'verkaufen-hero': ('Helles Wohnzimmer mit Blick über Wien', 'Bright living room overlooking Vienna', 'Светлая гостиная с видом на Вену', '50% 50%'),
- 'bautraeger-modell': ('Architekturmodell eines Wohnbaus auf Plänen', 'Architectural model of a residential building on plans', 'Архитектурный макет жилого дома на чертежах', ''),
- 'bewertung-vorort': ('Eigentümer in ihrer hellen Küche', 'Owners in their bright kitchen', 'Владельцы на своей светлой кухне', ''),
- 'verkaufen-foto': ('Fotograf in einer hellen Wohnung', 'Photographer in a bright flat', 'Фотограф в светлой квартире', ''),
- 'ueberuns-vertrag': ('Unterschrift unter einem Vertrag am Holztisch', 'Signing a contract at a wooden table', 'Подписание договора за деревянным столом', ''),
- 'bewertung-online': ('Frau am Laptop am Küchentisch', 'Woman at a laptop at the kitchen table', 'Женщина с ноутбуком за кухонным столом', ''),
+ 'kaufen-hero-2': ('Paar besichtigt eine helle, sonnige Wohnung', 'Couple viewing a bright, sunny flat', 'Пара осматривает светлую солнечную квартиру', '50% 50%'),
+ 'kontakt-hero-2': ('Makler telefoniert lächelnd am Fenster', 'Smiling agent on the phone by the window', 'Улыбающийся маклер говорит по телефону у окна', '50% 50%'),
+ 'bewertung-hero-2': ('Grundriss auf dem Tablet in einer sonnigen Altbauwohnung', 'Floor plan on a tablet in a sunny period flat', 'Планировка на планшете в солнечной квартире', '70% 50%'),
+ 'ueberuns-hero-2': ('Sonniger Schreibtisch mit Grundriss, Schlüsseln und Kaffee', 'Sunny desk with floor plan, keys and coffee', 'Солнечный стол с планировкой, ключами и кофе', '50% 50%'),
+ 'bautraeger-hero-2': ('Neues Wohnhaus im Grünen an einem sonnigen Tag', 'New residential building surrounded by greenery on a sunny day', 'Новый жилой дом среди зелени в солнечный день', '55% 50%'),
+ 'verkaufen-hero-2': ('Helles Wohnzimmer mit Blick über Wien', 'Bright living room overlooking Vienna', 'Светлая гостиная с видом на Вену', '50% 50%'),
+ 'bautraeger-modell-2': ('Architekturmodell eines Wohnbaus auf Plänen', 'Architectural model of a residential building on plans', 'Архитектурный макет жилого дома на чертежах', ''),
+ 'bewertung-vorort-2': ('Maklerin mit Eigentümern in ihrer hellen Küche', 'Agent with owners in their bright kitchen', 'Маклер с владельцами на их светлой кухне', ''),
+ 'verkaufen-foto-2': ('Fotografin in einer hellen Wohnung', 'Photographer in a bright flat', 'Фотограф в светлой квартире', ''),
+ 'ueberuns-vertrag-2': ('Handschlag nach der Vertragsunterzeichnung', 'Handshake after signing the contract', 'Рукопожатие после подписания договора', ''),
+ 'bewertung-online-2': ('Frau am Laptop am Küchentisch', 'Woman at a laptop at the kitchen table', 'Женщина с ноутбуком за кухонным столом', ''),
 }
 
 def neu_static(h, lang='de'):
